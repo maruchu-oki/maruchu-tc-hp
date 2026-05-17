@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>コーティングとは｜丸忠 沖縄のフロアコーティング専門店</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Noto+Serif+JP:wght@300;400;600&family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --teal:    #2a9d8f;
+    --teal-lt: #52b8ac;
+    --teal-bg: #e8f7f5;
+    --gold:    #c9a84c;
+    --gold-lt: #e8c97a;
+    --white:   #ffffff;
+    --off:     #f7faf9;
+    --light:   #eef6f5;
+    --txt:     #1e3a36;
+    --mid:     #4d7570;
+    --muted:   #8aafaa;
+    --border:  rgba(42,157,143,0.15);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { font-family:'Noto Sans JP',sans-serif; background:var(--white); color:var(--txt); overflow-x:hidden; }
+
+  /* HEADER */
+  header {
+    position:fixed; top:0; left:0; right:0; z-index:200;
+    display:flex; justify-content:space-between; align-items:center;
+    padding:18px 52px;
+    background:rgba(255,255,255,0.94); backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--border);
+    box-shadow:0 2px 24px rgba(42,157,143,0.06);
+  }
+  .logo { display:flex; align-items:center; gap:14px; text-decoration:none; }
+  .logo-icon { width:44px; height:44px; background:var(--teal); display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .logo-en { font-family:'Cormorant Garamond',serif; font-size:10px; letter-spacing:.45em; color:var(--teal); text-transform:uppercase; display:block; }
+  .logo-ja { font-family:'Noto Serif JP',serif; font-size:20px; font-weight:600; letter-spacing:.12em; color:var(--txt); display:block; line-height:1.1; }
+  nav { display:flex; gap:32px; align-items:center; }
+  nav a { font-size:13px; font-weight:500; letter-spacing:.08em; color:var(--mid); text-decoration:none; position:relative; transition:color .25s; }
+  nav a::after { content:''; position:absolute; bottom:-4px; left:0; right:0; height:2px; background:var(--teal); transform:scaleX(0); transition:transform .25s; }
+  nav a:hover { color:var(--teal); }
+  nav a:hover::after { transform:scaleX(1); }
+  nav a.active { color:var(--teal); }
+  nav a.active::after { transform:scaleX(1); }
+  .nav-cta { background:var(--teal); color:var(--white)!important; padding:10px 26px; border-radius:2px; letter-spacing:.12em!important; transition:background .25s!important; }
+  .nav-cta::after { display:none!important; }
+  .nav-cta:hover { background:var(--teal-lt)!important; }
+
+  /* PAGE HERO */
+  .page-hero {
+    padding-top:110px;
+    background:linear-gradient(135deg, var(--light) 0%, var(--teal-bg) 100%);
+    position:relative; overflow:hidden;
+  }
+  .page-hero::before {
+    content:''; position:absolute; right:-120px; top:-80px;
+    width:520px; height:520px; border-radius:50%;
+    background:radial-gradient(circle, rgba(42,157,143,0.08) 0%, transparent 70%);
+  }
+  .page-hero-inner { padding:60px 52px 70px; max-width:760px; }
+  .breadcrumb { display:flex; align-items:center; gap:10px; margin-bottom:28px; font-size:12px; color:var(--muted); letter-spacing:.08em; }
+  .breadcrumb a { color:var(--teal); text-decoration:none; }
+  .breadcrumb a:hover { text-decoration:underline; }
+  .breadcrumb span { color:var(--muted); }
+  .page-hero-label { font-family:'Cormorant Garamond',serif; font-size:11px; letter-spacing:.5em; color:var(--teal); text-transform:uppercase; display:flex; align-items:center; gap:12px; margin-bottom:16px; }
+  .page-hero-label::before { content:''; width:28px; height:1.5px; background:var(--teal); display:block; }
+  .page-hero-title { font-family:'Noto Serif JP',serif; font-size:clamp(30px,4vw,50px); font-weight:300; letter-spacing:.1em; line-height:1.4; color:var(--txt); margin-bottom:20px; }
+  .page-hero-title strong { font-weight:600; color:var(--teal); }
+  .page-hero-lead { font-size:14px; color:var(--mid); line-height:2.4; letter-spacing:.07em; max-width:580px; }
+
+  /* ANCHOR NAV */
+  .anchor-nav { background:var(--white); border-bottom:1px solid var(--border); position:sticky; top:80px; z-index:100; }
+  .anchor-nav-inner { display:flex; gap:0; padding:0 52px; overflow-x:auto; }
+  .anchor-nav-inner a { font-size:12px; font-weight:500; letter-spacing:.1em; color:var(--mid); text-decoration:none; padding:18px 24px; border-bottom:2px solid transparent; white-space:nowrap; transition:color .25s, border-color .25s; }
+  .anchor-nav-inner a:hover { color:var(--teal); border-bottom-color:var(--teal); }
+
+  /* SECTIONS */
+  .sec { padding:90px 52px; }
+  .sec-bg { background:var(--off); }
+  .sec-teal { background:var(--light); }
+  .sec-label { font-family:'Cormorant Garamond',serif; font-size:11px; letter-spacing:.5em; color:var(--teal); text-transform:uppercase; display:flex; align-items:center; gap:12px; margin-bottom:16px; }
+  .sec-label::before { content:''; width:28px; height:1.5px; background:var(--teal); display:block; }
+  .sec-title { font-family:'Noto Serif JP',serif; font-size:clamp(24px,2.8vw,38px); font-weight:300; letter-spacing:.1em; line-height:1.5; margin-bottom:18px; color:var(--txt); }
+  .sec-lead { font-size:14px; color:var(--mid); line-height:2.4; letter-spacing:.07em; max-width:560px; margin-bottom:50px; }
+
+  /* COMPARE TABLE */
+  .compare-wrap { max-width:860px; }
+  .compare-table { border:1px solid var(--border); border-radius:4px; overflow:hidden; box-shadow:0 4px 24px rgba(42,157,143,0.08); }
+  .ct-head { display:grid; grid-template-columns:2fr 1.5fr 1.5fr; background:var(--teal); color:var(--white); font-size:13px; letter-spacing:.1em; }
+  .ct-head div, .ct-row div { padding:16px 20px; }
+  .ct-head div:not(:last-child), .ct-row div:not(:last-child) { border-right:1px solid rgba(255,255,255,.15); }
+  .ct-row { display:grid; grid-template-columns:2fr 1.5fr 1.5fr; border-top:1px solid var(--border); font-size:13px; background:var(--white); transition:background .2s; }
+  .ct-row:hover { background:var(--teal-bg); }
+  .ct-row div:not(:last-child) { border-right:1px solid var(--border); }
+  .ct-row .good { color:var(--teal); font-weight:500; }
+  .ct-row .bad  { color:#d9534f; }
+  .ct-head .th-coat, .ct-head .th-wax { text-align:center; }
+  .ct-head .th-wax { background:rgba(0,0,0,.15); }
+  .ct-row div:nth-child(2), .ct-row div:nth-child(3) { text-align:center; }
+  .compare-note { margin-top:20px; font-size:12px; color:var(--muted); line-height:2; letter-spacing:.06em; display:flex; gap:8px; align-items:flex-start; }
+  .compare-note::before { content:'※'; flex-shrink:0; color:var(--teal); }
+
+  /* MERIT / DEMERIT */
+  .md-grid { display:grid; grid-template-columns:1fr 1fr; gap:28px; margin-top:8px; }
+  .md-box { border-radius:4px; padding:38px; }
+  .md-merit { background:var(--teal-bg); border:1px solid rgba(42,157,143,0.2); }
+  .md-demerit { background:#fef9f9; border:1px solid rgba(217,83,79,0.15); }
+  .md-head { display:flex; align-items:center; gap:14px; margin-bottom:28px; }
+  .md-icon { width:44px; height:44px; border-radius:50%; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .md-merit .md-icon { background:var(--teal); }
+  .md-demerit .md-icon { background:#d9534f; }
+  .md-head h3 { font-family:'Noto Serif JP',serif; font-size:18px; font-weight:400; letter-spacing:.1em; }
+  .md-merit .md-head h3 { color:var(--teal); }
+  .md-demerit .md-head h3 { color:#d9534f; }
+  .md-list { list-style:none; display:flex; flex-direction:column; gap:16px; }
+  .md-list li { display:flex; align-items:flex-start; gap:12px; font-size:13px; line-height:1.9; color:var(--mid); letter-spacing:.05em; }
+  .md-list li .bullet { width:20px; height:20px; border-radius:50%; display:flex; align-items:center; justify-content:center; flex-shrink:0; margin-top:1px; }
+  .md-merit .md-list li .bullet { background:var(--teal); }
+  .md-demerit .md-list li .bullet { background:#d9534f; }
+
+  /* COATING TYPES */
+  .types-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:24px; margin-top:8px; }
+  .type-card { background:var(--white); border:1px solid var(--border); border-radius:4px; padding:38px 34px; position:relative; overflow:hidden; transition:box-shadow .3s, transform .3s; }
+  .type-card:hover { box-shadow:0 12px 40px rgba(42,157,143,0.14); transform:translateY(-4px); }
+  .type-card::before { content:''; position:absolute; top:0; left:0; right:0; height:4px; }
+  .type-uv::before    { background:linear-gradient(to right, #6c63ff, #9b8fff); }
+  .type-glass::before { background:linear-gradient(to right, #52b8e0, #2a9d8f); }
+  .type-si::before    { background:linear-gradient(to right, #e0a752, #c9a84c); }
+  .type-ur::before    { background:linear-gradient(to right, #6db85c, #4a9a3a); }
+  .type-badge { display:inline-flex; align-items:center; gap:8px; margin-bottom:16px; }
+  .type-tag { font-family:'Cormorant Garamond',serif; font-size:10px; letter-spacing:.4em; padding:4px 12px; border-radius:2px; text-transform:uppercase; }
+  .type-uv    .type-tag { background:rgba(108,99,255,0.1); color:#6c63ff; }
+  .type-glass .type-tag { background:rgba(42,157,143,0.1); color:var(--teal); }
+  .type-si    .type-tag { background:rgba(201,168,76,0.12); color:var(--gold); }
+  .type-ur    .type-tag { background:rgba(109,184,92,0.12); color:#4a9a3a; }
+  .type-card h3 { font-family:'Noto Serif JP',serif; font-size:18px; font-weight:400; letter-spacing:.1em; color:var(--txt); margin-bottom:12px; }
+  .type-card .type-en { font-family:'Cormorant Garamond',serif; font-size:12px; letter-spacing:.25em; color:var(--muted); margin-bottom:16px; display:block; }
+  .type-card p { font-size:13px; color:var(--mid); line-height:2.2; letter-spacing:.05em; margin-bottom:20px; }
+  .type-specs { display:flex; flex-direction:column; gap:8px; }
+  .spec-row { display:flex; align-items:center; gap:12px; font-size:12px; }
+  .spec-label { color:var(--muted); letter-spacing:.08em; min-width:60px; }
+  .spec-bar-wrap { flex:1; background:var(--teal-bg); border-radius:2px; height:5px; }
+  .spec-bar { height:5px; border-radius:2px; }
+  .type-uv    .spec-bar { background:#6c63ff; }
+  .type-glass .spec-bar { background:var(--teal); }
+  .type-si    .spec-bar { background:var(--gold); }
+  .type-ur    .spec-bar { background:#4a9a3a; }
+  .spec-val { color:var(--txt); font-weight:500; letter-spacing:.05em; min-width:36px; text-align:right; }
+
+  /* MIRROR LINK */
+  .mirror-link-sec { background:var(--teal); }
+  .mirror-link-inner { display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center; padding:80px 52px; }
+  .ml-content .sec-label-wh { font-family:'Cormorant Garamond',serif; font-size:11px; letter-spacing:.5em; color:rgba(255,255,255,.65); text-transform:uppercase; display:flex; align-items:center; gap:12px; margin-bottom:16px; }
+  .ml-content .sec-label-wh::before { content:''; width:28px; height:1.5px; background:rgba(255,255,255,.5); display:block; }
+  .ml-content h2 { font-family:'Noto Serif JP',serif; font-size:clamp(22px,2.8vw,36px); font-weight:300; letter-spacing:.1em; line-height:1.5; color:var(--white); margin-bottom:18px; }
+  .ml-content p { font-size:14px; color:rgba(255,255,255,.75); line-height:2.4; letter-spacing:.07em; }
+  .ml-cta { display:flex; flex-direction:column; gap:16px; }
+  .mc-points-sm { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:8px; }
+  .mc-point-sm { background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.2); border-radius:4px; padding:18px 16px; display:flex; gap:10px; align-items:flex-start; }
+  .mc-dot-sm { width:6px; height:6px; background:rgba(255,255,255,.7); border-radius:50%; flex-shrink:0; margin-top:6px; }
+  .mc-point-sm p { font-size:12px; color:rgba(255,255,255,.8); letter-spacing:.06em; line-height:1.8; }
+  .btn-white { display:inline-flex; align-items:center; justify-content:center; gap:10px; text-align:center; background:var(--white); color:var(--teal); padding:18px 36px; border-radius:2px; font-family:'Noto Serif JP',serif; font-size:14px; letter-spacing:.2em; font-weight:600; text-decoration:none; transition:background .3s, transform .3s; box-shadow:0 8px 28px rgba(0,0,0,0.12); }
+  .btn-white:hover { background:var(--teal-bg); transform:translateY(-2px); }
+
+  /* FOOTER */
+  footer { background:var(--txt); padding:64px 52px 0; display:grid; grid-template-columns:2fr 1fr 1fr; gap:60px; }
+  .f-brand .fj { font-family:'Noto Serif JP',serif; font-size:20px; font-weight:600; letter-spacing:.12em; color:var(--white); display:block; margin-bottom:4px; }
+  .f-brand .fe { font-family:'Cormorant Garamond',serif; font-size:10px; letter-spacing:.45em; color:var(--teal-lt); display:block; margin-bottom:20px; text-transform:uppercase; }
+  .f-brand address { font-style:normal; font-size:12px; line-height:2.4; color:rgba(255,255,255,.45); letter-spacing:.07em; }
+  .f-nav h4 { font-family:'Cormorant Garamond',serif; font-size:11px; letter-spacing:.4em; color:var(--teal-lt); text-transform:uppercase; margin-bottom:18px; }
+  .f-nav ul { list-style:none; }
+  .f-nav ul li { margin-bottom:12px; }
+  .f-nav ul li a { font-size:12px; color:rgba(255,255,255,.45); text-decoration:none; letter-spacing:.07em; transition:color .25s; }
+  .f-nav ul li a:hover { color:var(--teal-lt); }
+  .f-bottom { background:var(--txt); border-top:1px solid rgba(255,255,255,.08); padding:20px 52px; display:flex; justify-content:space-between; align-items:center; margin-top:48px; }
+  .f-bottom p { font-size:11px; color:rgba(255,255,255,.25); letter-spacing:.12em; }
+
+  ::-webkit-scrollbar { width:4px; }
+  ::-webkit-scrollbar-track { background:var(--off); }
+  ::-webkit-scrollbar-thumb { background:var(--teal); border-radius:2px; }
+
+  /* ================================
+     HAMBURGER + RESPONSIVE
+  ================================ */
+  .menu-btn {
+    display:none; flex-direction:column; justify-content:center; gap:5px;
+    width:40px; height:40px; background:none; border:none; cursor:pointer;
+    padding:8px; border-radius:2px; position:relative; z-index:300; flex-shrink:0;
+  }
+  .menu-btn span {
+    display:block; width:22px; height:2px; background:var(--teal);
+    border-radius:1px; transition:transform .3s, opacity .3s;
+  }
+  .menu-btn.open span:nth-child(1) { transform:translateY(7px) rotate(45deg); }
+  .menu-btn.open span:nth-child(2) { opacity:0; transform:scaleX(0); }
+  .menu-btn.open span:nth-child(3) { transform:translateY(-7px) rotate(-45deg); }
+
+  @media (max-width:768px) {
+    /* HEADER */
+    header { padding:14px 20px; }
+    .menu-btn { display:flex; }
+    nav {
+      position:fixed; inset:0;
+      background:rgba(255,255,255,.97); backdrop-filter:blur(16px);
+      flex-direction:column; justify-content:center; align-items:center;
+      gap:32px; z-index:250;
+      transform:translateX(100%); transition:transform .38s cubic-bezier(0.4,0,0.2,1);
+      pointer-events:none;
+    }
+    nav.open { transform:translateX(0); pointer-events:auto; }
+    nav a { font-size:17px; letter-spacing:.15em; }
+    nav a::after { bottom:-6px; }
+    .nav-cta { padding:12px 36px !important; font-size:15px; }
+
+    /* SECTIONS */
+    .sec { padding:56px 20px; }
+    .sec-label { font-size:10px; }
+
+    /* FOOTER */
+    footer { grid-template-columns:1fr; gap:36px; padding:48px 20px 0; }
+    .f-bottom { padding:18px 20px; flex-direction:column; gap:8px; text-align:center; }
+
+    /* CTA */
+    .cta-sec { grid-template-columns:1fr; gap:36px; padding:60px 20px; }
+    .cta-tel-box .tn { font-size:32px; }
+
+    /* PAGE HERO */
+    .page-hero-inner { padding:60px 20px 56px; }
+    .page-hero-title { font-size:28px; }
+
+    /* ANCHOR NAV */
+    .anchor-nav-inner { padding:0 12px; }
+    .anchor-nav-inner a { padding:16px 14px; font-size:11px; }
+
+    /* COMPARE */
+    .compare-wrap { max-width:100%; }
+    .ct-head div, .ct-row div { padding:12px 10px; font-size:11px; }
+
+    /* MERIT/DEMERIT */
+    .md-grid { grid-template-columns:1fr; gap:16px; }
+    .md-box { padding:28px 24px; }
+
+    /* TYPES */
+    .types-grid { grid-template-columns:1fr; gap:16px; }
+
+    /* MIRROR LINK */
+    .mirror-link-inner { grid-template-columns:1fr; gap:36px; padding:60px 20px; }
+    .mc-points-sm { grid-template-columns:1fr 1fr; }
+  }
+
+  @media (max-width:480px) {
+    .sec { padding:44px 16px; }
+    footer { padding:40px 16px 0; }
+    .f-bottom { padding:16px; }
+    .cta-sec { padding:48px 16px; }
+    .page-hero-title { font-size:24px; }
+    .mc-points-sm { grid-template-columns:1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <a href="index.html" class="logo">
+    <div class="logo-icon">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="1" stroke="white" stroke-width="1.5"/><path d="M3 12h18M12 3v18" stroke="white" stroke-width="1.5" opacity=".5"/><circle cx="12" cy="12" r="3" fill="white"/></svg>
+    </div>
+    <div>
+      <span class="logo-en">Floor Coating Specialist</span>
+      <span class="logo-ja">丸忠</span>
+    </div>
+  </a>
+  <nav>
+    <a href="coating.html" class="active">コーティングとは</a>
+    <a href="mirrorcoat.html">ミラーコート</a>
+    <a href="glassfilm.html">ガラスフィルム</a>
+    <a href="antibacterial.html">防カビ・抗菌</a>
+    <a href="voices.html">お客様の声</a>
+    <a href="faq.html">よくある質問</a>
+    <a href="#cta" class="nav-cta">お問い合わせ</a>
+  </nav>
+  <button class="menu-btn" aria-label="メニューを開く">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="page-hero-inner">
+    <div class="breadcrumb">
+      <a href="index.html">ホーム</a>
+      <span>›</span>
+      <span>コーティングとは</span>
+    </div>
+    <div class="page-hero-label">Floor Coating Knowledge</div>
+    <h1 class="page-hero-title">コーティングとは<br><strong>床を長期に守る技術</strong></h1>
+    <p class="page-hero-lead">フロアコーティングは、床材の表面に特殊な塗料を施すことで、長期間にわたって床を傷・汚れ・水から守る技術です。ワックスとの違い、メリット・デメリット、塗料の種類までわかりやすく解説します。</p>
+  </div>
+</section>
+
+<!-- ANCHOR NAV -->
+<nav class="anchor-nav">
+  <div class="anchor-nav-inner">
+    <a href="#compare">コーティングとワックスの違い</a>
+    <a href="#merit">メリット・デメリット</a>
+    <a href="#types">塗料の種類</a>
+    <a href="#mirrorcoat">ミラーコートとは</a>
+  </div>
+</nav>
+
+<!-- COMPARE -->
+<section id="compare" class="sec sec-bg">
+  <div class="sec-label">Coating vs Wax</div>
+  <h2 class="sec-title">フロアコーティングと<br>ワックスの違い</h2>
+  <p class="sec-lead">一見似ているようで、フロアコーティングとワックスは性能・耐久性・コストのすべてにおいて大きく異なります。長期的な視点で見ると、コーティングが圧倒的に経済的です。</p>
+  <div class="compare-wrap">
+    <div class="compare-table">
+      <div class="ct-head">
+        <div>比較項目</div>
+        <div class="th-coat">フロアコーティング</div>
+        <div class="th-wax">ワックス</div>
+      </div>
+      <div class="ct-row"><div>耐久性</div><div class="good">10年以上</div><div class="bad">5〜6ヶ月</div></div>
+      <div class="ct-row"><div>防水・防汚性</div><div class="good">◎ 優れている</div><div class="bad">△ 弱い</div></div>
+      <div class="ct-row"><div>滑り止め効果</div><div class="good">◎ 効果大</div><div class="bad">✕ なし</div></div>
+      <div class="ct-row"><div>有害物質</div><div class="good">含まない</div><div class="bad">含む場合あり</div></div>
+      <div class="ct-row"><div>熱・水への強さ</div><div class="good">◎ 強い</div><div class="bad">✕ 弱い（剥がれ）</div></div>
+      <div class="ct-row"><div>日常のお掃除</div><div class="good">◎ 簡単</div><div class="bad">△ 手間あり</div></div>
+      <div class="ct-row"><div>定期メンテナンス</div><div class="good">不要</div><div class="bad">年1〜2回 必要</div></div>
+      <div class="ct-row"><div>長期コスト</div><div class="good">◎ 経済的</div><div class="bad">△ 繰り返し費用</div></div>
+      <div class="ct-row"><div>施工後の仕上がり</div><div class="good">鏡面光沢・高品質</div><div class="bad">一時的なツヤのみ</div></div>
+    </div>
+    <p class="compare-note">ワックスは定期的な塗り直しが必要なため、長期間のトータルコストはフロアコーティングを上回るケースがほとんどです。</p>
+  </div>
+</section>
+
+<!-- MERIT / DEMERIT -->
+<section id="merit" class="sec">
+  <div class="sec-label">Merit &amp; Demerit</div>
+  <h2 class="sec-title">フロアコーティングの<br>メリット・デメリット</h2>
+  <p class="sec-lead">フロアコーティングは多くの優れた点を持ちますが、施工前に知っておくべき注意点もあります。正しく理解したうえでご検討ください。</p>
+  <div class="md-grid">
+    <div class="md-box md-merit">
+      <div class="md-head">
+        <div class="md-icon">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M4 11l5 5 9-9" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h3>メリット</h3>
+      </div>
+      <ul class="md-list">
+        <li>
+          <span class="bullet"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5l2.5 2.5 4-4" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span><strong style="color:var(--txt)">長期耐久性</strong><br>一度の施工で10年以上にわたって床を保護。ワックスのような定期的な塗り直しが不要です。</span>
+        </li>
+        <li>
+          <span class="bullet"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5l2.5 2.5 4-4" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span><strong style="color:var(--txt)">お掃除が格段にラクに</strong><br>汚れをはじく高い防汚性で、日常の床掃除が簡単になります。水拭きだけでキレイを保てます。</span>
+        </li>
+        <li>
+          <span class="bullet"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5l2.5 2.5 4-4" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span><strong style="color:var(--txt)">滑り止め効果</strong><br>高齢者・ペット・小さなお子様が滑りにくい床を実現。安全で安心な住まい環境を守ります。</span>
+        </li>
+        <li>
+          <span class="bullet"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5l2.5 2.5 4-4" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span><strong style="color:var(--txt)">資産価値の維持</strong><br>床の劣化を抑えることで、住まいの資産価値を長期間維持。賃貸オーナー様にも人気です。</span>
+        </li>
+        <li>
+          <span class="bullet"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5l2.5 2.5 4-4" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span><strong style="color:var(--txt)">安全な素材</strong><br>有害物質を含まない安全な塗料を使用。乳幼児やペットのいるご家庭でも安心してお使いいただけます。</span>
+        </li>
+      </ul>
+    </div>
+    <div class="md-box md-demerit">
+      <div class="md-head">
+        <div class="md-icon">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M11 7v6M11 15v1" stroke="white" stroke-width="2" stroke-linecap="round"/></svg>
+        </div>
+        <h3>デメリット・注意点</h3>
+      </div>
+      <ul class="md-list">
+        <li>
+          <span class="bullet" style="background:#d9534f"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M3 3l4 4M7 3l-4 4" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+          <span><strong style="color:var(--txt)">初期費用がかかる</strong><br>ワックスに比べて施工費用は高くなります。ただし長期で見るとトータルコストは経済的です。</span>
+        </li>
+        <li>
+          <span class="bullet" style="background:#d9534f"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M3 3l4 4M7 3l-4 4" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+          <span><strong style="color:var(--txt)">施工中は立ち入り不可</strong><br>乾燥・硬化に一定の時間が必要です。施工当日は部屋への立ち入りができません（数時間程度）。</span>
+        </li>
+        <li>
+          <span class="bullet" style="background:#d9534f"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M3 3l4 4M7 3l-4 4" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+          <span><strong style="color:var(--txt)">剥がしにくい</strong><br>施工後のコーティングは簡単には剥がせません。長期利用を前提にしたご検討をおすすめします。</span>
+        </li>
+        <li>
+          <span class="bullet" style="background:#d9534f"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M3 3l4 4M7 3l-4 4" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+          <span><strong style="color:var(--txt)">床材の種類を選ぶ</strong><br>一部の特殊な床材（コルクなど）には施工できない場合があります。事前にご相談ください。</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- COATING TYPES -->
+<section id="types" class="sec sec-bg">
+  <div class="sec-label">Types of Coating</div>
+  <h2 class="sec-title">塗料の種類と特徴</h2>
+  <p class="sec-lead">フロアコーティングには複数の塗料の種類があり、それぞれ耐久性・光沢・価格が異なります。住まいの環境やご予算に合わせてお選びください。</p>
+  <div class="types-grid">
+
+    <!-- UV コート -->
+    <div class="type-card type-uv">
+      <div class="type-badge">
+        <span class="type-tag">UV Coat</span>
+      </div>
+      <h3>UVコート</h3>
+      <span class="type-en">Ultraviolet Curing Coat</span>
+      <p>紫外線（UV）照射で瞬時に硬化する最高級コーティング。圧倒的な硬度と光沢を誇り、傷・汚れへの耐性は塗料の中でトップクラス。施工後すぐに入室できる即乾性も魅力です。</p>
+      <div class="type-specs">
+        <div class="spec-row"><span class="spec-label">耐久性</span><div class="spec-bar-wrap"><div class="spec-bar" style="width:95%"></div></div><span class="spec-val">15年+</span></div>
+        <div class="spec-row"><span class="spec-label">光 沢</span><div class="spec-bar-wrap"><div class="spec-bar" style="width:98%"></div></div><span class="spec-val">最高</span></div>
+        <div class="spec-row"><span class="spec-label">硬 度</span><div class="spec-bar-wrap"><div class="spec-bar" style="width:92%"></div></div><span class="spec-val">9H</span></div>
+      </div>
+    </div>
+
+    <!-- ガラスコート -->
+    <div class="type-card type-glass">
+      <div class="type-badge">
+        <span class="type-tag">Glass Coat</span>
+      </div>
+      <h3>ガラスコート</h3>
+      <span class="type-en">Glass Ceramic Coat</span>
+      <p>ガラス系素材を使用した高耐久コーティング。自然な透明感と上品な光沢が特徴で、床材本来の風合いを活かしながら保護します。防水・防汚性に優れ、メンテナンスが非常に楽です。</p>
+      <div class="type-specs">
+        <div class="spec-row"><span class="spec-label">耐久性</span><div class="spec-bar-wrap"><div class="spec-bar" style="width:85%"></div></div><span class="spec-val">10〜15年</span></div>
+        <div class="spec-row"><span class="spec-label">光 沢</span><div class="spec-bar-wrap"><div class="spec-bar" style="width:80%"></div></div><span class="spec-val">高</span></div>
+        <div class="spec-row"><span class="spec-label">硬 度</span><div class="spec-bar-wrap"><div class="spec-bar" style="width:80%"></div></div><span class="spec-val">7H</span></div>
+      </div>
+    </div>
+
+    <!-- シリコンコート -->
+    <div class="type-card type-si">
+      <div class="type-badge">
+        <span class="type-tag">Silicon Coat</span>
+      </div>
+      <h3>シリコンコート</h3>
+      <span class="type-en">Silicon Resin Coat</span>
+      <p>シリコン樹脂を主成分とした柔軟性の高いコーティング。伸縮性があるため床材への密着性が高く、温度変化や衝撃に強いのが特徴。滑り止め効果も高く、ペットや高齢者のいる家庭に人気です。</p>
+      <div class="type-specs">
+        <div class="spec-row"><span class="spec-label">耐久性</span><div class="spec-bar-wrap"><div class="spec-bar" style="width:75%"></div></div><span class="spec-val">10〜12年</span></div>
+        <div class="spec-row"><span class="spec-label">光 沢</span><div class="spec-bar-wrap"><div class="spec-bar" style="width:65%"></div></div><span class="spec-val">中</span></div>
+        <div class="spec-row"><span class="spec-label">滑り止め</span><div class="spec-bar-wrap"><div class="spec-bar" style="width:90%"></div></div><span class="spec-val">最高</span></div>
+      </div>
+    </div>
+
+    <!-- ウレタンコート -->
+    <div class="type-card type-ur">
+      <div class="type-badge">
+        <span class="type-tag">Urethane Coat</span>
+      </div>
+      <h3>ウレタンコート</h3>
+      <span class="type-en">Polyurethane Coat</span>
+      <p>ポリウレタン樹脂を使用した定番のコーティング。コストパフォーマンスに優れ、幅広い床材に対応可能。光沢感はやや抑えめで自然な仕上がりを好む方や、初めてコーティングをご検討の方に適しています。</p>
+      <div class="type-specs">
+        <div class="spec-row"><span class="spec-label">耐久性</span><div class="spec-bar-wrap"><div class="spec-bar" style="width:60%"></div></div><span class="spec-val">8〜10年</span></div>
+        <div class="spec-row"><span class="spec-label">光 沢</span><div class="spec-bar-wrap"><div class="spec-bar" style="width:55%"></div></div><span class="spec-val">やや低</span></div>
+        <div class="spec-row"><span class="spec-label">コスト</span><div class="spec-bar-wrap"><div class="spec-bar" style="width:90%"></div></div><span class="spec-val">◎ 経済的</span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- MIRROR COAT LINK -->
+<section id="mirrorcoat" class="mirror-link-sec">
+  <div class="mirror-link-inner">
+    <div class="ml-content">
+      <div class="sec-label-wh">Our Product</div>
+      <h2>丸忠のフロアコーティング<br>「ミラーコート」について</h2>
+      <p>丸忠では、有害物質を一切含まない安全な素材で作られた独自のフロアコーティング「ミラーコート」をご提供しています。上記の塗料の特性をふまえ、お客様のご要望に最適なプランをご提案いたします。</p>
+    </div>
+    <div class="ml-cta">
+      <div class="mc-points-sm">
+        <div class="mc-point-sm"><span class="mc-dot-sm"></span><p>汚れをはじく<br>防水・防汚性</p></div>
+        <div class="mc-point-sm"><span class="mc-dot-sm"></span><p>滑らない<br>安心の安全設計</p></div>
+        <div class="mc-point-sm"><span class="mc-dot-sm"></span><p>有害物質ゼロ<br>赤ちゃんにも安全</p></div>
+        <div class="mc-point-sm"><span class="mc-dot-sm"></span><p>10年保証<br>万全のサポート</p></div>
+      </div>
+      <a href="#" class="btn-white">
+        ミラーコートの詳細を見る
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="f-brand">
+    <span class="fj">丸忠</span>
+    <span class="fe">Floor Coating Specialist</span>
+    <address>〒901-2131<br>沖縄県浦添市牧港５丁目１９－８<br>Tel : 098-877-6848</address>
+  </div>
+  <div class="f-nav">
+    <h4>Knowledge</h4>
+    <ul>
+      <li><a href="#compare">コーティングとワックスの違い</a></li>
+      <li><a href="#merit">メリット・デメリット</a></li>
+      <li><a href="#types">塗料の種類と違い</a></li>
+    </ul>
+  </div>
+  <div class="f-nav">
+    <h4>Company</h4>
+    <ul>
+      <li><a href="#">施工の流れ</a></li>
+      <li><a href="#">お客様の声</a></li>
+      <li><a href="#">よくある質問</a></li>
+      <li><a href="#">会社概要</a></li>
+      <li><a href="#" class="nav-cta" style="background:none;color:rgba(255,255,255,.45);padding:0;border-radius:0;letter-spacing:.07em;">お問い合わせ</a></li>
+    </ul>
+  </div>
+</footer>
+<div class="f-bottom">
+  <p>© 2024 丸忠 Floor Coating Specialist. All Rights Reserved.</p>
+  <p style="font-family:'Cormorant Garamond',serif;font-size:12px;color:rgba(255,255,255,.2);letter-spacing:.2em">MIRRORCOAT · OKINAWA</p>
+</div>
+
+<script>
+  const menuBtn = document.querySelector('.menu-btn');
+  const navMenu = document.querySelector('nav');
+  menuBtn.addEventListener('click', () => {
+    menuBtn.classList.toggle('open');
+    navMenu.classList.toggle('open');
+    document.body.style.overflow = navMenu.classList.contains('open') ? 'hidden' : '';
+  });
+  navMenu.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      menuBtn.classList.remove('open');
+      navMenu.classList.remove('open');
+      document.body.style.overflow = '';
+    });
+  });
+</script>
+</body>
+</html>

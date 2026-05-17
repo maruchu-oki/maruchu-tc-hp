@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>防カビ・抗菌コート｜丸忠 沖縄のフロアコーティング専門店</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Noto+Serif+JP:wght@300;400;600&family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --teal:    #2a9d8f;
+    --teal-lt: #52b8ac;
+    --teal-bg: #e8f7f5;
+    --green:   #2a7a4a;
+    --green-lt:#4a9e6c;
+    --green-bg:#e8f5ef;
+    --gold:    #c9a84c;
+    --white:   #ffffff;
+    --off:     #f5faf7;
+    --txt:     #1e3a36;
+    --mid:     #4d7570;
+    --muted:   #8aafaa;
+    --border:  rgba(42,122,74,0.14);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { font-family:'Noto Sans JP',sans-serif; background:var(--white); color:var(--txt); overflow-x:hidden; }
+
+  /* HEADER */
+  header {
+    position:fixed; top:0; left:0; right:0; z-index:200;
+    display:flex; justify-content:space-between; align-items:center;
+    padding:18px 52px;
+    background:rgba(255,255,255,0.94); backdrop-filter:blur(14px);
+    border-bottom:1px solid rgba(42,157,143,0.15);
+    box-shadow:0 2px 24px rgba(42,157,143,0.06);
+  }
+  .logo { display:flex; align-items:center; gap:14px; text-decoration:none; }
+  .logo-icon { width:44px; height:44px; background:var(--teal); display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .logo-en { font-family:'Cormorant Garamond',serif; font-size:10px; letter-spacing:.45em; color:var(--teal); text-transform:uppercase; display:block; }
+  .logo-ja { font-family:'Noto Serif JP',serif; font-size:20px; font-weight:600; letter-spacing:.12em; color:var(--txt); display:block; line-height:1.1; }
+  nav { display:flex; gap:32px; align-items:center; }
+  nav a { font-size:13px; font-weight:500; letter-spacing:.08em; color:var(--mid); text-decoration:none; position:relative; transition:color .25s; }
+  nav a::after { content:''; position:absolute; bottom:-4px; left:0; right:0; height:2px; background:var(--teal); transform:scaleX(0); transition:transform .25s; }
+  nav a:hover { color:var(--teal); }
+  nav a:hover::after { transform:scaleX(1); }
+  nav a.active { color:var(--teal); }
+  nav a.active::after { transform:scaleX(1); }
+  .nav-cta { background:var(--teal); color:var(--white)!important; padding:10px 26px; border-radius:2px; letter-spacing:.12em!important; transition:background .25s!important; }
+  .nav-cta::after { display:none!important; }
+  .nav-cta:hover { background:var(--teal-lt)!important; }
+
+  /* PAGE HERO */
+  .page-hero {
+    padding-top:80px; min-height:500px;
+    background:linear-gradient(135deg, #0f2d1a 0%, #1a4a2e 55%, #2a7a4a 100%);
+    display:flex; align-items:flex-end; position:relative; overflow:hidden;
+  }
+  .page-hero::before {
+    content:'ANTI MOLD';
+    position:absolute; right:-20px; top:50%; transform:translateY(-50%);
+    font-family:'Cormorant Garamond',serif; font-size:130px; font-weight:300;
+    color:rgba(255,255,255,0.04); letter-spacing:.1em; white-space:nowrap; pointer-events:none;
+  }
+  .hero-deco {
+    position:absolute; right:8%; top:50%; transform:translateY(-50%);
+    width:300px; height:300px; border-radius:50%;
+    border:1px solid rgba(255,255,255,0.07);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .hero-deco::before {
+    content:''; position:absolute;
+    width:220px; height:220px; border-radius:50%;
+    border:1px solid rgba(255,255,255,0.1);
+  }
+  .hero-deco-inner {
+    width:150px; height:150px; border-radius:50%;
+    background:rgba(42,122,74,0.3); border:1px solid rgba(255,255,255,0.2);
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px;
+  }
+  .hero-deco-inner p { font-family:'Cormorant Garamond',serif; font-size:10px; letter-spacing:.35em; color:rgba(255,255,255,.6); text-transform:uppercase; margin-top:8px; }
+  .page-hero-inner { position:relative; z-index:2; padding:80px 52px 68px; animation:heroIn 1s ease both; max-width:680px; }
+  @keyframes heroIn { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+  .breadcrumb { display:flex; align-items:center; gap:10px; margin-bottom:28px; font-size:12px; color:rgba(255,255,255,.4); letter-spacing:.08em; }
+  .breadcrumb a { color:rgba(255,255,255,.65); text-decoration:none; transition:color .2s; }
+  .breadcrumb a:hover { color:var(--white); }
+  .page-hero-label { font-family:'Cormorant Garamond',serif; font-size:11px; letter-spacing:.5em; color:#7acc99; text-transform:uppercase; display:flex; align-items:center; gap:12px; margin-bottom:16px; }
+  .page-hero-label::before { content:''; width:28px; height:1.5px; background:#7acc99; display:block; }
+  .page-hero-title { font-family:'Noto Serif JP',serif; font-size:clamp(30px,4vw,50px); font-weight:300; letter-spacing:.08em; line-height:1.4; color:var(--white); margin-bottom:20px; }
+  .page-hero-title strong { font-weight:600; color:#7acc99; }
+  .page-hero-lead { font-size:14px; color:rgba(255,255,255,.7); line-height:2.3; letter-spacing:.07em; max-width:540px; margin-bottom:36px; }
+  .hero-tags { display:flex; gap:10px; flex-wrap:wrap; }
+  .hero-tag { display:inline-flex; align-items:center; gap:7px; background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.2); border-radius:2px; padding:7px 14px; font-size:12px; color:rgba(255,255,255,.85); letter-spacing:.08em; }
+
+  /* ANCHOR NAV */
+  .anchor-nav { background:var(--white); border-bottom:1px solid var(--border); position:sticky; top:80px; z-index:100; }
+  .anchor-nav-inner { display:flex; padding:0 52px; overflow-x:auto; }
+  .anchor-nav-inner a { font-size:12px; font-weight:500; letter-spacing:.1em; color:var(--mid); text-decoration:none; padding:18px 24px; border-bottom:2px solid transparent; white-space:nowrap; transition:color .25s, border-color .25s; }
+  .anchor-nav-inner a:hover { color:var(--green); border-bottom-color:var(--green); }
+
+  /* SECTIONS */
+  .sec { padding:88px 52px; }
+  .sec-bg { background:var(--off); }
+  .sec-green { background:linear-gradient(135deg, #f0faf4 0%, #e0f5e9 100%); }
+  .sec-dark { background:var(--txt); }
+  .sec-label { font-family:'Cormorant Garamond',serif; font-size:11px; letter-spacing:.5em; color:var(--green); text-transform:uppercase; display:flex; align-items:center; gap:12px; margin-bottom:16px; }
+  .sec-label::before { content:''; width:28px; height:1.5px; background:var(--green); display:block; }
+  .sec-title { font-family:'Noto Serif JP',serif; font-size:clamp(24px,2.8vw,38px); font-weight:300; letter-spacing:.1em; line-height:1.5; margin-bottom:18px; color:var(--txt); }
+  .sec-lead { font-size:14px; color:var(--mid); line-height:2.4; letter-spacing:.07em; max-width:640px; }
+
+  /* INTRO GRID */
+  .intro-grid { display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:center; margin-top:52px; }
+  .intro-visual {
+    background:linear-gradient(135deg, #d4f0e0 0%, #b8e8cc 100%);
+    border-radius:8px; aspect-ratio:4/3;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:24px;
+    border:1px solid rgba(42,122,74,0.15); position:relative; overflow:hidden;
+  }
+  .intro-visual::before {
+    content:''; position:absolute; inset:0;
+    background:repeating-linear-gradient(45deg, transparent, transparent 24px, rgba(42,122,74,0.04) 24px, rgba(42,122,74,0.04) 48px);
+  }
+  .micro-viz { position:relative; z-index:1; display:flex; flex-direction:column; align-items:center; gap:16px; }
+  .micro-circle { width:96px; height:96px; border-radius:50%; background:rgba(255,255,255,0.85); border:2px solid rgba(42,122,74,0.25); display:flex; align-items:center; justify-content:center; position:relative; }
+  .micro-circle::before { content:''; position:absolute; inset:-12px; border-radius:50%; border:1px solid rgba(42,122,74,0.15); animation:pulse 2.5s ease-in-out infinite; }
+  .micro-circle::after { content:''; position:absolute; inset:-22px; border-radius:50%; border:1px dashed rgba(42,122,74,0.1); animation:pulse 2.5s 0.8s ease-in-out infinite; }
+  @keyframes pulse { 0%,100%{opacity:.6;transform:scale(1)} 50%{opacity:1;transform:scale(1.03)} }
+  .micro-label { font-family:'Cormorant Garamond',serif; font-size:11px; letter-spacing:.35em; color:var(--green); text-transform:uppercase; position:relative; z-index:1; }
+  .intro-text {}
+  .intro-points { list-style:none; display:flex; flex-direction:column; gap:16px; margin-top:28px; }
+  .intro-points li { display:flex; align-items:flex-start; gap:12px; font-size:13px; color:var(--mid); line-height:1.9; letter-spacing:.05em; }
+  .intro-points li .ic { width:24px; height:24px; background:var(--green); border-radius:50%; display:flex; align-items:center; justify-content:center; flex-shrink:0; margin-top:1px; }
+
+  /* PRODUCT 3 CARDS */
+  .products-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-top:52px; }
+  .prod-card { background:var(--white); border-radius:8px; padding:44px 32px; position:relative; overflow:hidden; border:1px solid var(--border); transition:box-shadow .3s, transform .3s; }
+  .prod-card:hover { box-shadow:0 14px 44px rgba(42,122,74,0.12); transform:translateY(-5px); }
+  .prod-card::before { content:''; position:absolute; top:0; left:0; right:0; height:5px; }
+  .prod-card-1::before { background:linear-gradient(to right, #2a7a4a, #4a9e6c); }
+  .prod-card-2::before { background:linear-gradient(to right, #7c3aed, #a78bfa); }
+  .prod-card-3::before { background:linear-gradient(to right, #f59e0b, #fbbf24); }
+  .prod-num { font-family:'Cormorant Garamond',serif; font-size:11px; letter-spacing:.4em; color:var(--muted); margin-bottom:16px; display:block; }
+  .prod-badge { display:inline-block; font-size:10px; letter-spacing:.1em; border-radius:2px; padding:3px 10px; margin-bottom:16px; }
+  .prod-badge-1 { background:var(--green-bg); color:var(--green); border:1px solid rgba(42,122,74,0.2); }
+  .prod-badge-2 { background:#ede9fe; color:#7c3aed; border:1px solid rgba(124,58,237,0.2); }
+  .prod-badge-3 { background:#fef3c7; color:#b45309; border:1px solid rgba(180,83,9,0.2); }
+  .prod-icon { width:60px; height:60px; border-radius:50%; display:flex; align-items:center; justify-content:center; margin-bottom:20px; }
+  .prod-icon-1 { background:var(--green-bg); }
+  .prod-icon-2 { background:#ede9fe; }
+  .prod-icon-3 { background:#fef3c7; }
+  .prod-card h3 { font-family:'Noto Serif JP',serif; font-size:17px; font-weight:400; letter-spacing:.1em; color:var(--txt); margin-bottom:12px; }
+  .prod-card .prod-name-en { font-family:'Cormorant Garamond',serif; font-size:12px; letter-spacing:.25em; color:var(--muted); margin-bottom:16px; display:block; }
+  .prod-card p { font-size:13px; color:var(--mid); line-height:2.2; letter-spacing:.05em; }
+  .prod-tags { display:flex; flex-wrap:wrap; gap:6px; margin-top:20px; padding-top:20px; border-top:1px solid var(--border); }
+  .prod-tag { font-size:10px; color:var(--mid); background:var(--off); border-radius:2px; padding:3px 9px; letter-spacing:.06em; }
+
+  /* 4 EFFECTS */
+  .effects-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:20px; margin-top:52px; }
+  .eff-card { background:var(--white); border:1px solid var(--border); border-radius:8px; padding:36px; display:grid; grid-template-columns:70px 1fr; gap:24px; align-items:start; transition:box-shadow .3s, transform .3s; }
+  .eff-card:hover { box-shadow:0 8px 32px rgba(42,122,74,0.1); transform:translateY(-3px); }
+  .eff-icon-wrap { display:flex; flex-direction:column; align-items:center; gap:8px; }
+  .eff-icon { width:60px; height:60px; border-radius:50%; display:flex; align-items:center; justify-content:center; }
+  .eff-icon-1 { background:var(--green-bg); }
+  .eff-icon-2 { background:#fef9c3; }
+  .eff-icon-3 { background:#dbeafe; }
+  .eff-icon-4 { background:#fce7f3; }
+  .eff-num { font-family:'Cormorant Garamond',serif; font-size:10px; letter-spacing:.3em; color:var(--muted); }
+  .eff-body h3 { font-family:'Noto Serif JP',serif; font-size:17px; font-weight:400; color:var(--txt); letter-spacing:.1em; margin-bottom:10px; }
+  .eff-body p { font-size:13px; color:var(--mid); line-height:2.2; letter-spacing:.05em; }
+  .eff-stat { margin-top:14px; padding:12px 16px; background:var(--green-bg); border-radius:4px; display:inline-flex; align-items:baseline; gap:4px; }
+  .eff-stat-num { font-family:'Cormorant Garamond',serif; font-size:32px; font-weight:300; color:var(--green); line-height:1; }
+  .eff-stat-unit { font-size:12px; color:var(--green); letter-spacing:.1em; }
+
+  /* SCIENCE SECTION */
+  .science-grid { display:grid; grid-template-columns:1fr 1fr; gap:40px; margin-top:52px; align-items:start; }
+  .sci-card { background:var(--white); border:1px solid var(--border); border-radius:8px; padding:36px; }
+  .sci-card h3 { font-family:'Noto Serif JP',serif; font-size:16px; font-weight:400; color:var(--txt); letter-spacing:.1em; margin-bottom:20px; padding-bottom:16px; border-bottom:1px solid var(--border); display:flex; align-items:center; gap:10px; }
+  .sci-steps { display:flex; flex-direction:column; gap:0; }
+  .sci-step { display:flex; gap:16px; align-items:flex-start; padding:16px 0; border-bottom:1px solid var(--border); }
+  .sci-step:last-child { border-bottom:none; }
+  .sci-step-num { flex-shrink:0; width:28px; height:28px; background:var(--green); border-radius:50%; display:flex; align-items:center; justify-content:center; }
+  .sci-step-num span { font-family:'Cormorant Garamond',serif; font-size:13px; color:var(--white); font-weight:600; }
+  .sci-step-text { font-size:13px; color:var(--mid); line-height:1.9; letter-spacing:.05em; flex:1; }
+  .sci-step-text strong { color:var(--txt); display:block; margin-bottom:3px; font-size:14px; }
+  .sci-result { margin-top:18px; background:linear-gradient(135deg, var(--green), var(--green-lt)); border-radius:6px; padding:20px 24px; }
+  .sci-result p { font-size:13px; color:rgba(255,255,255,.9); line-height:2; letter-spacing:.06em; }
+  .sci-result strong { color:var(--white); }
+
+  /* comparison */
+  .compare-wrap { margin-top:24px; }
+  .compare-row { display:flex; gap:12px; align-items:center; margin-bottom:14px; }
+  .compare-label { font-size:12px; color:var(--mid); letter-spacing:.06em; min-width:90px; flex-shrink:0; }
+  .compare-bar-wrap { flex:1; background:#f0f4f2; border-radius:3px; height:26px; overflow:hidden; }
+  .compare-bar { height:100%; border-radius:3px; display:flex; align-items:center; padding-left:10px; }
+  .compare-bar-bad { background:linear-gradient(to right, #ef4444, #f87171); width:100%; }
+  .compare-bar-good { background:linear-gradient(to right, #2a7a4a, #4a9e6c); width:30%; }
+  .compare-bar span { font-size:11px; color:var(--white); font-weight:500; letter-spacing:.04em; }
+  .compare-note { font-size:11px; color:var(--muted); letter-spacing:.06em; margin-top:8px; line-height:1.8; }
+
+  /* CASE STUDY */
+  .case-grid { display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-top:52px; }
+  .case-card { background:var(--white); border:1px solid var(--border); border-radius:8px; padding:32px; transition:box-shadow .3s, transform .3s; }
+  .case-card:hover { box-shadow:0 8px 28px rgba(42,122,74,0.1); transform:translateY(-3px); }
+  .case-tag { display:inline-block; font-size:10px; color:var(--green); background:var(--green-bg); border:1px solid rgba(42,122,74,0.2); border-radius:2px; padding:2px 9px; letter-spacing:.08em; margin-bottom:14px; }
+  .case-card h4 { font-family:'Noto Serif JP',serif; font-size:15px; font-weight:400; color:var(--txt); letter-spacing:.1em; margin-bottom:12px; }
+  .case-card p { font-size:13px; color:var(--mid); line-height:2.2; letter-spacing:.05em; }
+  .case-before-after { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:16px; }
+  .ba-box { border-radius:4px; padding:14px 16px; text-align:center; }
+  .ba-before { background:#fef2f2; border:1px solid #fecaca; }
+  .ba-after { background:var(--green-bg); border:1px solid rgba(42,122,74,0.2); }
+  .ba-label { font-size:10px; font-weight:600; letter-spacing:.15em; margin-bottom:6px; }
+  .ba-before .ba-label { color:#ef4444; }
+  .ba-after .ba-label { color:var(--green); }
+  .ba-text { font-size:12px; color:var(--mid); line-height:1.8; }
+
+  /* CTA */
+  .cta-sec { background:linear-gradient(135deg, #0f2d1a 0%, #1a4a2e 60%, #2a7a4a 100%); padding:80px 52px; display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center; }
+  .cta-content .sec-label-wh { font-family:'Cormorant Garamond',serif; font-size:11px; letter-spacing:.5em; color:rgba(255,255,255,.6); text-transform:uppercase; display:flex; align-items:center; gap:12px; margin-bottom:16px; }
+  .cta-content .sec-label-wh::before { content:''; width:28px; height:1.5px; background:rgba(255,255,255,.45); display:block; }
+  .cta-content h2 { font-family:'Noto Serif JP',serif; font-size:clamp(22px,2.8vw,34px); font-weight:300; letter-spacing:.1em; line-height:1.55; color:var(--white); margin-bottom:16px; }
+  .cta-content p { font-size:14px; color:rgba(255,255,255,.7); line-height:2.2; letter-spacing:.07em; }
+  .cta-actions { display:flex; flex-direction:column; gap:16px; }
+  .cta-tel-box { background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.25); border-radius:4px; padding:28px 32px; }
+  .cta-tel-box .tl { font-size:11px; letter-spacing:.35em; color:rgba(255,255,255,.65); margin-bottom:8px; }
+  .cta-tel-box .tn { font-family:'Cormorant Garamond',serif; font-size:42px; font-weight:300; color:var(--white); line-height:1; letter-spacing:.04em; }
+  .cta-tel-box .tt { font-size:11px; color:rgba(255,255,255,.5); margin-top:8px; letter-spacing:.1em; }
+  .btn-white { display:flex; align-items:center; justify-content:center; gap:10px; background:var(--white); color:var(--green); padding:18px; border-radius:2px; font-family:'Noto Serif JP',serif; font-size:14px; letter-spacing:.2em; font-weight:600; text-decoration:none; transition:background .3s, transform .3s; }
+  .btn-white:hover { background:#f0faf4; transform:translateY(-2px); }
+  .btn-outline-wh { display:flex; align-items:center; justify-content:center; gap:8px; background:transparent; color:var(--white); border:2px solid rgba(255,255,255,.5); padding:16px; border-radius:2px; font-family:'Noto Serif JP',serif; font-size:14px; letter-spacing:.2em; font-weight:600; text-decoration:none; transition:background .3s; }
+  .btn-outline-wh:hover { background:rgba(255,255,255,.1); }
+
+  /* FOOTER */
+  footer { background:var(--txt); padding:64px 52px 0; display:grid; grid-template-columns:2fr 1fr 1fr; gap:60px; }
+  .f-brand .fj { font-family:'Noto Serif JP',serif; font-size:20px; font-weight:600; letter-spacing:.12em; color:var(--white); display:block; margin-bottom:4px; }
+  .f-brand .fe { font-family:'Cormorant Garamond',serif; font-size:10px; letter-spacing:.45em; color:var(--teal-lt); display:block; margin-bottom:20px; text-transform:uppercase; }
+  .f-brand address { font-style:normal; font-size:12px; line-height:2.4; color:rgba(255,255,255,.45); letter-spacing:.07em; }
+  .f-nav h4 { font-family:'Cormorant Garamond',serif; font-size:11px; letter-spacing:.4em; color:var(--teal-lt); text-transform:uppercase; margin-bottom:18px; }
+  .f-nav ul { list-style:none; }
+  .f-nav ul li { margin-bottom:12px; }
+  .f-nav ul li a { font-size:12px; color:rgba(255,255,255,.45); text-decoration:none; letter-spacing:.07em; transition:color .25s; }
+  .f-nav ul li a:hover { color:var(--teal-lt); }
+  .f-bottom { background:var(--txt); border-top:1px solid rgba(255,255,255,.08); padding:20px 52px; display:flex; justify-content:space-between; align-items:center; margin-top:48px; }
+  .f-bottom p { font-size:11px; color:rgba(255,255,255,.25); letter-spacing:.12em; }
+
+  /* HAMBURGER + RESPONSIVE */
+  .menu-btn {
+    display:none; flex-direction:column; justify-content:center; gap:5px;
+    width:40px; height:40px; background:none; border:none; cursor:pointer;
+    padding:8px; border-radius:2px; position:relative; z-index:300; flex-shrink:0;
+  }
+  .menu-btn span { display:block; width:22px; height:2px; background:var(--teal); border-radius:1px; transition:transform .3s, opacity .3s; }
+  .menu-btn.open span:nth-child(1) { transform:translateY(7px) rotate(45deg); }
+  .menu-btn.open span:nth-child(2) { opacity:0; transform:scaleX(0); }
+  .menu-btn.open span:nth-child(3) { transform:translateY(-7px) rotate(-45deg); }
+
+  @media (max-width:768px) {
+    header { padding:14px 20px; }
+    .menu-btn { display:flex; }
+    nav { position:fixed; inset:0; background:rgba(255,255,255,.97); backdrop-filter:blur(16px); flex-direction:column; justify-content:center; align-items:center; gap:32px; z-index:250; transform:translateX(100%); transition:transform .38s cubic-bezier(0.4,0,0.2,1); pointer-events:none; }
+    nav.open { transform:translateX(0); pointer-events:auto; }
+    nav a { font-size:17px; letter-spacing:.15em; }
+    .nav-cta { padding:12px 36px !important; font-size:15px; }
+    .sec { padding:56px 20px; }
+    footer { grid-template-columns:1fr; gap:36px; padding:48px 20px 0; }
+    .f-bottom { padding:18px 20px; flex-direction:column; gap:8px; text-align:center; }
+    .page-hero-inner { padding:60px 20px 56px; max-width:100%; }
+    .page-hero-title { font-size:26px; }
+    .hero-deco { display:none; }
+    .anchor-nav-inner { padding:0 12px; }
+    .anchor-nav-inner a { padding:16px 14px; font-size:11px; }
+    .intro-grid { grid-template-columns:1fr; gap:36px; }
+    .products-grid { grid-template-columns:1fr; gap:16px; }
+    .effects-grid { grid-template-columns:1fr; gap:14px; }
+    .eff-card { grid-template-columns:1fr; gap:16px; }
+    .science-grid { grid-template-columns:1fr; gap:20px; }
+    .case-grid { grid-template-columns:1fr; gap:16px; }
+    .cta-sec { grid-template-columns:1fr; gap:36px; padding:60px 20px; }
+    .cta-tel-box .tn { font-size:32px; }
+  }
+
+  @media (max-width:480px) {
+    .page-hero-title { font-size:22px; }
+    .sec { padding:44px 16px; }
+    footer { padding:40px 16px 0; }
+    .f-bottom { padding:16px; }
+    .cta-sec { padding:48px 16px; }
+    .case-before-after { grid-template-columns:1fr; }
+  }
+
+  ::-webkit-scrollbar { width:4px; }
+  ::-webkit-scrollbar-track { background:var(--off); }
+  ::-webkit-scrollbar-thumb { background:var(--teal); border-radius:2px; }
+</style>
+</head>
+<body>
+
+<header>
+  <a href="index.html" class="logo">
+    <div class="logo-icon">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="1" stroke="white" stroke-width="1.5"/><path d="M3 12h18M12 3v18" stroke="white" stroke-width="1.5" opacity=".5"/><circle cx="12" cy="12" r="3" fill="white"/></svg>
+    </div>
+    <div>
+      <span class="logo-en">Floor Coating Specialist</span>
+      <span class="logo-ja">丸忠</span>
+    </div>
+  </a>
+  <nav>
+    <a href="coating.html">コーティングとは</a>
+    <a href="mirrorcoat.html">ミラーコート</a>
+    <a href="glassfilm.html">ガラスフィルム</a>
+    <a href="antibacterial.html" class="active">防カビ・抗菌</a>
+    <a href="voices.html">お客様の声</a>
+    <a href="faq.html">よくある質問</a>
+    <a href="#cta" class="nav-cta">お問い合わせ</a>
+  </nav>
+  <button class="menu-btn" aria-label="メニューを開く">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="hero-deco">
+    <div class="hero-deco-inner">
+      <svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="1.5" stroke-linecap="round">
+        <circle cx="20" cy="20" r="14"/>
+        <path d="M20 10c0 5.5-5 9-5 14M20 10c0 5.5 5 9 5 14"/>
+        <path d="M14 24h12"/>
+      </svg>
+      <p>Anti Mold</p>
+    </div>
+  </div>
+  <div class="page-hero-inner">
+    <div class="breadcrumb">
+      <a href="index.html">ホーム</a><span>›</span><span>防カビ・抗菌コート</span>
+    </div>
+    <div class="page-hero-label">Antibacterial &amp; Anti-Mold Coating</div>
+    <h1 class="page-hero-title">沖縄の湿気に負けない、<br><strong>空間まるごと抗菌・防カビ。</strong></h1>
+    <p class="page-hero-lead">高温多湿な沖縄の気候はカビ・菌・ニオイの温床。丸忠の防カビ・抗菌コートは、壁や天井の表面だけでなく、空間全体にはたらきかけ、見えない脅威から大切な住まいと家族を守ります。</p>
+    <div class="hero-tags">
+      <span class="hero-tag">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="1.3"><circle cx="6.5" cy="6.5" r="5"/><path d="M4 6.5l2 2 3-3"/></svg>
+        抗菌・防カビ
+      </span>
+      <span class="hero-tag">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="1.3"><path d="M6.5 2.5c0 2.5-3.5 4-3.5 6.5M6.5 2.5c0 2.5 3.5 4 3.5 6.5"/><path d="M3.5 9.5h6"/></svg>
+        脱臭・消臭
+      </span>
+      <span class="hero-tag">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="1.3"><rect x="2" y="4" width="9" height="6" rx="1"/><path d="M4.5 4V3a2 2 0 014 0v1"/></svg>
+        有害物質を分解
+      </span>
+      <span class="hero-tag">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="1.3"><path d="M6.5 1.5v2M11 6.5h-2M6.5 11.5v-2M2 6.5h2"/><circle cx="6.5" cy="6.5" r="3"/></svg>
+        空間まるごと作用
+      </span>
+    </div>
+  </div>
+</section>
+
+<!-- ANCHOR NAV -->
+<nav class="anchor-nav">
+  <div class="anchor-nav-inner">
+    <a href="#about">防カビ・抗菌コートとは</a>
+    <a href="#products">3つのコーティング</a>
+    <a href="#effects">4つの効果</a>
+    <a href="#science">作用の仕組み</a>
+    <a href="#cases">施工事例</a>
+    <a href="#cta">お問い合わせ</a>
+  </div>
+</nav>
+
+<!-- ABOUT -->
+<section id="about" class="sec sec-bg">
+  <div class="sec-label">What is Anti-Mold Coating</div>
+  <h2 class="sec-title">防カビ・抗菌コートとは</h2>
+  <div class="intro-grid">
+    <div class="intro-visual">
+      <div class="micro-viz">
+        <div class="micro-circle">
+          <svg width="44" height="44" viewBox="0 0 44 44" fill="none">
+            <circle cx="22" cy="22" r="10" stroke="#2a7a4a" stroke-width="1.5"/>
+            <circle cx="22" cy="12" r="3" fill="#2a7a4a" opacity=".7"/>
+            <circle cx="22" cy="32" r="3" fill="#2a7a4a" opacity=".7"/>
+            <circle cx="12" cy="22" r="3" fill="#2a7a4a" opacity=".7"/>
+            <circle cx="32" cy="22" r="3" fill="#2a7a4a" opacity=".7"/>
+            <circle cx="22" cy="22" r="4" fill="#2a7a4a" opacity=".3"/>
+            <circle cx="22" cy="22" r="2" fill="#2a7a4a"/>
+          </svg>
+        </div>
+        <p class="micro-label">Radical Reaction</p>
+      </div>
+      <div style="text-align:center;position:relative;z-index:1;">
+        <p style="font-size:11px;color:var(--green);letter-spacing:.15em;margin-bottom:4px;">カビ発生リスク</p>
+        <p style="font-family:'Cormorant Garamond',serif;font-size:48px;font-weight:300;color:var(--green);line-height:1;">98<span style="font-size:20px;">%</span></p>
+        <p style="font-size:11px;color:var(--mid);letter-spacing:.1em;">抑制効果（施工有 vs 施工無）</p>
+      </div>
+    </div>
+    <div class="intro-text">
+      <p class="sec-lead">防カビ・抗菌コートとは、壁・天井・床などの表面、あるいは室内空間そのものに特殊なコーティングを施すことで、カビ・細菌・ウイルスの繁殖を抑制する技術です。</p>
+      <p style="font-size:13px;color:var(--mid);line-height:2.4;letter-spacing:.07em;margin-top:16px;">沖縄は年間平均気温24℃・湿度77%を超える環境。カビや菌が繁殖しやすいこの気候に対抗するには、定期的な清掃だけでは限界があります。丸忠では、素材・目的に合わせて<strong>空気触媒・ハイブリッド触媒・光触媒</strong>の3つの技術を使い分け、お客様の住環境に最適な施工をご提供します。</p>
+      <ul class="intro-points">
+        <li>
+          <div class="ic">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round"><path d="M2 6l3 3 5-5"/></svg>
+          </div>
+          入居前・リフォーム時・現居住中、どのタイミングでも施工可能
+        </li>
+        <li>
+          <div class="ic">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round"><path d="M2 6l3 3 5-5"/></svg>
+          </div>
+          光が届かないクローゼット・押入れ内部にも効果を発揮
+        </li>
+        <li>
+          <div class="ic">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round"><path d="M2 6l3 3 5-5"/></svg>
+          </div>
+          ペット・赤ちゃんがいるご家庭にも安心な低毒性・低刺激処方
+        </li>
+        <li>
+          <div class="ic">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round"><path d="M2 6l3 3 5-5"/></svg>
+          </div>
+          カビ除去（クリーニング）とセット施工も承ります
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 3 PRODUCTS -->
+<section id="products" class="sec">
+  <div class="sec-label">Three Technologies</div>
+  <h2 class="sec-title">3つのコーティング技術</h2>
+  <p class="sec-lead">それぞれ異なる作用原理を持つ3種類のコーティングを、建物の用途・状況に合わせてご提案します。組み合わせ施工も可能です。</p>
+  <div class="products-grid">
+
+    <!-- Product 1: セルフィール -->
+    <div class="prod-card prod-card-1">
+      <span class="prod-num">Technology 01</span>
+      <div class="prod-icon prod-icon-1">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="#2a7a4a" stroke-width="1.5" stroke-linecap="round">
+          <circle cx="14" cy="14" r="10"/>
+          <circle cx="14" cy="14" r="5"/>
+          <path d="M14 4v4M14 20v4M4 14h4M20 14h4" opacity=".5"/>
+        </svg>
+      </div>
+      <span class="prod-badge prod-badge-1">空気触媒コーティング</span>
+      <h3>セルフィール</h3>
+      <span class="prod-name-en">Selfeel — Air Catalyst</span>
+      <p>天然由来成分カリウム40（⁴⁰K）が常温で空気中の水分子に作用。光がなくても24時間継続してヒドロキシルラジカルを生成し、カビ・細菌・有害物質を分解します。タバコのヤニ防止・ペット臭・排泄臭の対策にも効果的です。</p>
+      <div class="prod-tags">
+        <span class="prod-tag">抗菌・防カビ</span>
+        <span class="prod-tag">脱臭</span>
+        <span class="prod-tag">汚れ防止</span>
+        <span class="prod-tag">光不要</span>
+        <span class="prod-tag">24時間持続</span>
+      </div>
+    </div>
+
+    <!-- Product 2: HDCコーティング -->
+    <div class="prod-card prod-card-2">
+      <span class="prod-num">Technology 02</span>
+      <div class="prod-icon prod-icon-2">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="#7c3aed" stroke-width="1.5" stroke-linecap="round">
+          <path d="M14 4c0 5-5 8-5 12s5 8 5 8 5-4 5-8-5-7-5-12z"/>
+          <path d="M9 18h10"/>
+        </svg>
+      </div>
+      <span class="prod-badge prod-badge-2">ハイブリッド触媒コーティング</span>
+      <h3>HDCコーティング</h3>
+      <span class="prod-name-en">Hybrid Dr.CROSS — Ionic</span>
+      <p>室内空気のイオンバランスを整えるマイナスイオン活性化技術。壁面だけでなく<strong>空間全体</strong>に作用するため、クローゼット・押し入れ内の衣類カビまで防ぎます。エアコンの冷暖房効率もアップ。留守宅・賃貸物件の管理に最適です。</p>
+      <div class="prod-tags">
+        <span class="prod-tag">空間全体に作用</span>
+        <span class="prod-tag">抗ウイルス</span>
+        <span class="prod-tag">悪臭分解</span>
+        <span class="prod-tag">エアコン効率UP</span>
+      </div>
+    </div>
+
+    <!-- Product 3: サンコート -->
+    <div class="prod-card prod-card-3">
+      <span class="prod-num">Technology 03</span>
+      <div class="prod-icon prod-icon-3">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="#b45309" stroke-width="1.5" stroke-linecap="round">
+          <circle cx="14" cy="14" r="5"/>
+          <path d="M14 3v3M14 22v3M3 14h3M22 14h3M6.2 6.2l2.1 2.1M19.7 19.7l2.1 2.1M6.2 21.8l2.1-2.1M19.7 8.3l2.1-2.1"/>
+        </svg>
+      </div>
+      <span class="prod-badge prod-badge-3">光触媒コーティング</span>
+      <h3>サンコート</h3>
+      <span class="prod-name-en">Suncoat — Photocatalyst</span>
+      <p>酸化チタンを壁・天井クロスの表面に密着させる光触媒コーティング。紫外線が当たることで強力な酸化力が発生し、表面の細菌・カビ・有機汚れを継続分解。窓からの日光が当たるリビング・廊下・玄関などに特に効果を発揮します。</p>
+      <div class="prod-tags">
+        <span class="prod-tag">光触媒</span>
+        <span class="prod-tag">壁・天井</span>
+        <span class="prod-tag">長期持続</span>
+        <span class="prod-tag">防汚</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- 4 EFFECTS -->
+<section id="effects" class="sec sec-green">
+  <div class="sec-label">Four Effects</div>
+  <h2 class="sec-title">4つの効果</h2>
+  <p class="sec-lead">防カビ・抗菌コートは、施工後も継続してはたらき続け、快適な住環境を長期間維持します。</p>
+  <div class="effects-grid">
+
+    <div class="eff-card">
+      <div class="eff-icon-wrap">
+        <div class="eff-icon eff-icon-1">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="#2a7a4a" stroke-width="1.5" stroke-linecap="round">
+            <circle cx="14" cy="14" r="9"/>
+            <circle cx="14" cy="14" r="4" opacity=".5"/>
+            <path d="M10 14l3 3 5-5"/>
+          </svg>
+        </div>
+        <span class="eff-num">Effect 01</span>
+      </div>
+      <div class="eff-body">
+        <h3>抗菌・防カビ</h3>
+        <p>生成されたラジカルやイオンが細菌の細胞膜を破壊し死滅させ、カビの生育を根本から抑制。施工後は定期的な薬剤散布なしで長期間効果が持続します。</p>
+        <div class="eff-stat">
+          <span class="eff-stat-num">98</span>
+          <span class="eff-stat-unit">% 抑制（食パン実験・2ヶ月比較）</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="eff-card">
+      <div class="eff-icon-wrap">
+        <div class="eff-icon eff-icon-2">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="#b45309" stroke-width="1.5" stroke-linecap="round">
+            <path d="M14 6c0 4-4 7-4 11a4 4 0 008 0c0-4-4-7-4-11z"/>
+            <path d="M10 20h8"/>
+          </svg>
+        </div>
+        <span class="eff-num">Effect 02</span>
+      </div>
+      <div class="eff-body">
+        <h3>脱臭・消臭</h3>
+        <p>油分子などの有機物を酸化分解することで、ペット臭・タバコ臭・生ゴミ臭・排泄物臭など、ニオイの原因を根元から取り除きます。帰宅時の嫌なニオイが解消されます。</p>
+        <p style="margin-top:10px;font-size:12px;color:var(--muted);letter-spacing:.06em;">タバコのヤニ付着防止効果もあり、クロス張り替えコスト削減にも貢献します。</p>
+      </div>
+    </div>
+
+    <div class="eff-card">
+      <div class="eff-icon-wrap">
+        <div class="eff-icon eff-icon-3">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="#1d4ed8" stroke-width="1.5" stroke-linecap="round">
+            <path d="M6 22l4-8 4 4 4-8 4 8"/>
+            <path d="M6 10h16"/>
+          </svg>
+        </div>
+        <span class="eff-num">Effect 03</span>
+      </div>
+      <div class="eff-body">
+        <h3>有害物質の分解</h3>
+        <p>ホルムアルデヒドなど揮発性有機化合物（VOC）を酸化分解して無害化。新築・リフォーム直後のシックハウス症候群対策としても有効で、ご入居前施工をおすすめします。</p>
+        <p style="margin-top:10px;font-size:12px;color:var(--muted);letter-spacing:.06em;">細菌が出す毒素も分解するため、より安全な住環境を実現します。</p>
+      </div>
+    </div>
+
+    <div class="eff-card">
+      <div class="eff-icon-wrap">
+        <div class="eff-icon eff-icon-4">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="#be185d" stroke-width="1.5" stroke-linecap="round">
+            <rect x="5" y="8" width="18" height="12" rx="2"/>
+            <path d="M10 8V6M18 8V6"/>
+            <path d="M9 14h10M12 17h4" opacity=".5"/>
+          </svg>
+        </div>
+        <span class="eff-num">Effect 04</span>
+      </div>
+      <div class="eff-body">
+        <h3>エアコン効率アップ</h3>
+        <p>HDCコーティングのマイナスイオン活性化により、室内空気に電子が満たされると熱エネルギーの変換が促進。夏は冷房の涼しさが早く広がり、冬は暖房効率も向上します。</p>
+        <p style="margin-top:10px;font-size:12px;color:var(--muted);letter-spacing:.06em;">森林浴のような自然な涼しさを室内で体感できます。</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SCIENCE / HOW IT WORKS -->
+<section id="science" class="sec">
+  <div class="sec-label">How It Works</div>
+  <h2 class="sec-title">作用の仕組み</h2>
+  <p class="sec-lead">それぞれの技術がどのようなメカニズムでカビ・菌・ニオイを除去するのか、科学的な根拠とともにご説明します。</p>
+  <div class="science-grid">
+
+    <!-- セルフィール原理 -->
+    <div class="sci-card">
+      <h3>
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#2a7a4a" stroke-width="1.4" stroke-linecap="round"><circle cx="9" cy="9" r="7"/><circle cx="9" cy="9" r="3"/><path d="M9 2v2M9 14v2M2 9h2M14 9h2" opacity=".5"/></svg>
+        セルフィール（空気触媒）の作用原理
+      </h3>
+      <div class="sci-steps">
+        <div class="sci-step">
+          <div class="sci-step-num"><span>1</span></div>
+          <div class="sci-step-text">
+            <strong>カリウム40（⁴⁰K）が反応開始</strong>
+            セルフィールに含まれる天然由来のカリウム40が、空気中の水分子（H₂O）に常時はたらきかけます。光の有無に関わらず24時間反応が継続します。
+          </div>
+        </div>
+        <div class="sci-step">
+          <div class="sci-step-num"><span>2</span></div>
+          <div class="sci-step-text">
+            <strong>ラジカルを生成</strong>
+            ヒドロキシルラジカル（・OH）・ヒドロペルオキシルラジカル（・OOH）・スーパーオキシドイオン（O₂⁻）が次々と生成されます。
+          </div>
+        </div>
+        <div class="sci-step">
+          <div class="sci-step-num"><span>3</span></div>
+          <div class="sci-step-text">
+            <strong>細菌・カビを分解・死滅</strong>
+            生成されたラジカルの強力な酸化力が、細菌の細胞膜を破壊して死滅させ、カビ菌の生育を根本から抑制。有害有機物も同時に分解します。
+          </div>
+        </div>
+      </div>
+      <div class="sci-result">
+        <p>光触媒と異なり<strong>光が不要</strong>なため、クローゼット・押し入れ・洗面所など暗い場所でも同等の効果を発揮します。</p>
+      </div>
+    </div>
+
+    <!-- HDC & サンコート + カビ比較 -->
+    <div class="sci-card">
+      <h3>
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#2a7a4a" stroke-width="1.4" stroke-linecap="round"><path d="M9 2c0 4-4 6.5-4 10a4 4 0 008 0c0-3.5-4-6-4-10z"/></svg>
+        施工有・無 カビ発生比較
+      </h3>
+      <p style="font-size:13px;color:var(--mid);line-height:2;letter-spacing:.05em;margin-bottom:20px;">実際に食パンを使って、光触媒サンコートの防カビ効果を検証しました。</p>
+      <div class="compare-wrap">
+        <div class="compare-row">
+          <span class="compare-label">施工なし</span>
+          <div class="compare-bar-wrap">
+            <div class="compare-bar compare-bar-bad">
+              <span>カビ大量発生</span>
+            </div>
+          </div>
+        </div>
+        <div class="compare-row">
+          <span class="compare-label">施工あり</span>
+          <div class="compare-bar-wrap">
+            <div class="compare-bar compare-bar-good">
+              <span>ほぼ発生なし</span>
+            </div>
+          </div>
+        </div>
+        <p class="compare-note">※食パン実験（9日経過・2ヶ月経過）。施工なしは肉眼でカビが確認できる状態。施工ありは2ヶ月経過後もカビの発生がほぼ見られませんでした。</p>
+      </div>
+      <div style="margin-top:24px;padding:18px;background:var(--green-bg);border-radius:4px;border:1px solid rgba(42,122,74,0.15);">
+        <p style="font-size:12px;color:var(--green);letter-spacing:.08em;font-weight:500;margin-bottom:8px;">HDCコーティングの空間作用イメージ</p>
+        <p style="font-size:12px;color:var(--mid);line-height:2;letter-spacing:.05em;">従来の光触媒は「施工面のみ」に作用。HDCコーティングはマイナスイオン活性化により空間中に電子を満たし、<strong style="color:var(--txt);">クローゼット内の衣類</strong>まで防カビ効果が到達します。</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CASE STUDY -->
+<section id="cases" class="sec sec-bg">
+  <div class="sec-label">Case Study</div>
+  <h2 class="sec-title">施工事例</h2>
+  <p class="sec-lead">実際の施工事例をご紹介します。沖縄の厳しい気候の中でも、防カビ・抗菌コートがどのように住環境を守ったか、お客様の体験をもとにお伝えします。</p>
+  <div class="case-grid">
+
+    <!-- Case 1 -->
+    <div class="case-card">
+      <span class="case-tag">光触媒サンコート／新築</span>
+      <h4>壁・天井全室施工 → 家具カビ発見 → 追加施工</h4>
+      <p>2018年6月に壁・天井クロス全室に光触媒サンコートを施工いただいたT様。5ヶ月後、ベッドフレームなどの家具にカビが発生しているのを発見。クリーニング後にベッドフレームにも光触媒コーティングを追加施工しました。</p>
+      <div class="case-before-after">
+        <div class="ba-box ba-before">
+          <div class="ba-label">BEFORE</div>
+          <div class="ba-text">家具にカビ発生<br>（壁は施工済みでも家具はノーガード）</div>
+        </div>
+        <div class="ba-box ba-after">
+          <div class="ba-label">AFTER</div>
+          <div class="ba-text">家具にも施工<br>その後カビの再発なし</div>
+        </div>
+      </div>
+      <p style="margin-top:14px;font-size:12px;color:var(--muted);letter-spacing:.06em;line-height:1.8;">沖縄は湿度が非常に高く、壁・天井だけでなく家具にも施工することが防カビ対策の基本です。</p>
+    </div>
+
+    <!-- Case 2 -->
+    <div class="case-card">
+      <span class="case-tag">HDCコーティング／賃貸管理</span>
+      <h4>留守宅・賃貸物件のカビ対策に</h4>
+      <p>長期空室や留守が続く賃貸物件は、換気不足でカビが発生しやすい環境。HDCコーティングは空間全体のイオンバランスを整え、<strong>留守の間も継続して</strong>空気質を維持します。</p>
+      <div class="case-before-after">
+        <div class="ba-box ba-before">
+          <div class="ba-label">従来型光触媒</div>
+          <div class="ba-text">施工した壁面のみ効果<br>クローゼット内は無防備</div>
+        </div>
+        <div class="ba-box ba-after">
+          <div class="ba-label">HDCコーティング</div>
+          <div class="ba-text">空間全体に作用<br>衣類のカビまで防止</div>
+        </div>
+      </div>
+      <p style="margin-top:14px;font-size:12px;color:var(--muted);letter-spacing:.06em;line-height:1.8;">施工工期は1日。入居者の入れ替わりごとのリフレッシュ施工にもご利用いただけます。</p>
+    </div>
+
+    <!-- Case 3 -->
+    <div class="case-card">
+      <span class="case-tag">セルフィール／新築入居前</span>
+      <h4>ご入居前の新築マンション全室施工</h4>
+      <p>新築引渡し直後は、建材から揮発性有機化合物（VOC）が放散される時期。入居前にセルフィールを施工することで、有害物質の分解と初期カビ対策を同時に実現。光が届かない場所でも24時間効果が続きます。</p>
+      <div case-before-after style="margin-top:16px;padding:14px;background:var(--green-bg);border-radius:4px;border:1px solid rgba(42,122,74,0.15);">
+        <p style="font-size:12px;color:var(--green);font-weight:500;letter-spacing:.1em;margin-bottom:6px;">入居前施工がおすすめの理由</p>
+        <ul style="font-size:12px;color:var(--mid);line-height:2.2;letter-spacing:.05em;padding-left:16px;">
+          <li>家具搬入前のため施工箇所に制限なし</li>
+          <li>新築特有のVOC・ホルムアルデヒドを早期分解</li>
+          <li>カビが繁殖する前に予防施工できる</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Case 4 -->
+    <div class="case-card">
+      <span class="case-tag">セルフィール／ペット・子育て世帯</span>
+      <h4>ペット・赤ちゃんがいる家庭の安心対策</h4>
+      <p>ペットの排泄臭・体臭、赤ちゃんのミルクや食べこぼしなど、生活臭が気になるご家庭にもセルフィールは最適。ニオイの元となる有機物を分解し、家族みんなが快適に過ごせる空間を維持します。</p>
+      <div class="case-before-after">
+        <div class="ba-box ba-before">
+          <div class="ba-label">BEFORE</div>
+          <div class="ba-text">ペット臭・生活臭が<br>なかなか取れない</div>
+        </div>
+        <div class="ba-box ba-after">
+          <div class="ba-label">AFTER</div>
+          <div class="ba-text">ニオイが大幅軽減<br>低毒性で安心して使用</div>
+        </div>
+      </div>
+      <p style="margin-top:14px;font-size:12px;color:var(--muted);letter-spacing:.06em;line-height:1.8;">有害物質ゼロ・低刺激処方のため、小さなお子さまやペットがいるご家庭でも安心してご使用いただけます。</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta" class="cta-sec">
+  <div class="cta-content">
+    <div class="sec-label-wh">Contact Us</div>
+    <h2>まずはお気軽に<br>ご相談ください</h2>
+    <p>「どのコーティングが自分の家に合う？」「今の状況に施工できる？」など、どんなご質問でもお答えします。現地調査・お見積りは無料です。</p>
+  </div>
+  <div class="cta-actions">
+    <div class="cta-tel-box">
+      <p class="tl">FREE CALL</p>
+      <p class="tn">0120-00-6848</p>
+      <p class="tt">受付 8:30〜17:30（土日祝除く）</p>
+    </div>
+    <a href="index.html#cta" class="btn-white">
+      無料お見積りを依頼する
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+    <a href="index.html" class="btn-outline-wh">トップページに戻る</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="f-brand">
+    <span class="fj">丸忠</span>
+    <span class="fe">Floor Coating Specialist</span>
+    <address>
+      〒901-2131 沖縄県浦添市牧港5-19-8<br>
+      TEL：0120-00-6848<br>
+      受付時間：8:30〜17:30（土日祝除く）
+    </address>
+  </div>
+  <div class="f-nav">
+    <h4>Services</h4>
+    <ul>
+      <li><a href="coating.html">コーティングとは</a></li>
+      <li><a href="mirrorcoat.html">ミラーコート</a></li>
+      <li><a href="glassfilm.html">ガラスフィルム</a></li>
+      <li><a href="antibacterial.html">防カビ・抗菌コート</a></li>
+    </ul>
+  </div>
+  <div class="f-nav">
+    <h4>Company</h4>
+    <ul>
+      <li><a href="voices.html">お客様の声</a></li>
+      <li><a href="faq.html">よくある質問</a></li>
+      <li><a href="index.html#cta">お問い合わせ</a></li>
+    </ul>
+  </div>
+</footer>
+<div class="f-bottom">
+  <p>© 2024 丸忠 Floor Coating Specialist. All rights reserved.</p>
+  <p>沖縄県浦添市牧港</p>
+</div>
+
+<script>
+  // hamburger menu
+  const menuBtn = document.querySelector('.menu-btn');
+  const mainNav = document.querySelector('header nav');
+  menuBtn.addEventListener('click', () => {
+    menuBtn.classList.toggle('open');
+    mainNav.classList.toggle('open');
+    document.body.style.overflow = mainNav.classList.contains('open') ? 'hidden' : '';
+  });
+  mainNav.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      menuBtn.classList.remove('open');
+      mainNav.classList.remove('open');
+      document.body.style.overflow = '';
+    });
+  });
+
+  // header scroll shadow
+  const header = document.querySelector('header');
+  window.addEventListener('scroll', () => {
+    header.style.boxShadow = window.scrollY > 30
+      ? '0 4px 32px rgba(42,122,74,0.12)'
+      : '0 2px 24px rgba(42,157,143,0.06)';
+  });
+</script>
+</body>
+</html>

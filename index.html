@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>丸忠｜沖縄のフロアコーティング専門店</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Noto+Serif+JP:wght@300;400;600&family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --teal:    #2a9d8f;
+    --teal-lt: #52b8ac;
+    --teal-bg: #e8f7f5;
+    --gold:    #c9a84c;
+    --gold-lt: #e8c97a;
+    --white:   #ffffff;
+    --off:     #f7faf9;
+    --light:   #eef6f5;
+    --txt:     #1e3a36;
+    --mid:     #4d7570;
+    --muted:   #8aafaa;
+    --border:  rgba(42,157,143,0.15);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { font-family:'Noto Sans JP',sans-serif; background:var(--white); color:var(--txt); overflow-x:hidden; }
+
+  /* HEADER */
+  header {
+    position:fixed; top:0; left:0; right:0; z-index:200;
+    display:flex; justify-content:space-between; align-items:center;
+    padding:18px 52px;
+    background:rgba(255,255,255,0.94); backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--border);
+    box-shadow:0 2px 24px rgba(42,157,143,0.06);
+  }
+  .logo { display:flex; align-items:center; gap:14px; }
+  .logo-icon { width:44px; height:44px; background:var(--teal); display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .logo-en { font-family:'Cormorant Garamond',serif; font-size:10px; letter-spacing:.45em; color:var(--teal); text-transform:uppercase; display:block; }
+  .logo-ja { font-family:'Noto Serif JP',serif; font-size:20px; font-weight:600; letter-spacing:.12em; color:var(--txt); display:block; line-height:1.1; }
+  nav { display:flex; gap:32px; align-items:center; }
+  nav a { font-size:13px; font-weight:500; letter-spacing:.08em; color:var(--mid); text-decoration:none; position:relative; transition:color .25s; }
+  nav a::after { content:''; position:absolute; bottom:-4px; left:0; right:0; height:2px; background:var(--teal); transform:scaleX(0); transition:transform .25s; }
+  nav a:hover { color:var(--teal); }
+  nav a:hover::after { transform:scaleX(1); }
+  .nav-cta { background:var(--teal); color:var(--white)!important; padding:10px 26px; border-radius:2px; letter-spacing:.12em!important; transition:background .25s!important; }
+  .nav-cta::after { display:none!important; }
+  .nav-cta:hover { background:var(--teal-lt)!important; }
+
+  /* HERO */
+  /* HERO */
+  .hero {
+    position:relative; min-height:100vh;
+    background:linear-gradient(135deg, #f0faf8 0%, #d8f0ec 50%, #b2ddd8 100%);
+    display:grid; grid-template-columns:1fr 1fr;
+    align-items:center; gap:52px;
+    padding:140px 52px 80px;
+    overflow:hidden;
+  }
+  .hero::before {
+    content:''; position:absolute;
+    width:560px; height:560px; border-radius:50%;
+    background:radial-gradient(circle, rgba(42,157,143,0.1) 0%, transparent 70%);
+    right:-80px; top:50%; transform:translateY(-50%); pointer-events:none;
+  }
+  .hero-content { position:relative; z-index:2; animation:heroIn 1.1s ease both; }
+  @keyframes heroIn { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
+  .hero-badge { display:inline-flex; align-items:center; gap:10px; background:var(--teal); color:var(--white); font-size:11px; letter-spacing:.35em; padding:7px 18px; margin-bottom:28px; font-family:'Cormorant Garamond',serif; text-transform:uppercase; }
+  .hero-badge span { width:18px; height:1px; background:rgba(255,255,255,.6); display:block; }
+  .hero-title { font-family:'Noto Serif JP',serif; font-size:clamp(32px,4.5vw,60px); font-weight:300; line-height:1.3; letter-spacing:.06em; color:var(--txt); margin-bottom:22px; }
+  .hero-title strong { font-weight:600; color:var(--teal); }
+  .hero-sub { font-size:14px; font-weight:300; color:var(--mid); line-height:2.2; letter-spacing:.08em; margin-bottom:36px; }
+  .hero-btns { display:flex; gap:16px; flex-wrap:wrap; margin-bottom:32px; }
+  .btn-main { display:inline-flex; align-items:center; gap:10px; background:var(--teal); color:var(--white); padding:16px 34px; font-family:'Noto Serif JP',serif; font-size:14px; letter-spacing:.18em; text-decoration:none; border-radius:2px; font-weight:600; transition:background .3s,transform .3s; box-shadow:0 8px 28px rgba(42,157,143,0.28); }
+  .btn-main:hover { background:var(--teal-lt); transform:translateY(-2px); }
+  .btn-outline { display:inline-flex; align-items:center; gap:10px; border:2px solid var(--teal); color:var(--teal); padding:14px 32px; font-family:'Noto Serif JP',serif; font-size:14px; letter-spacing:.18em; text-decoration:none; border-radius:2px; font-weight:600; transition:background .3s,color .3s; }
+  .btn-outline:hover { background:var(--teal); color:var(--white); }
+  .hero-tel { background:var(--white); border:1px solid var(--border); border-radius:4px; padding:18px 24px; box-shadow:0 6px 24px rgba(42,157,143,0.1); display:inline-block; }
+  .hero-tel .tl { font-size:11px; letter-spacing:.35em; color:var(--teal); margin-bottom:6px; }
+  .hero-tel .tn { font-family:'Cormorant Garamond',serif; font-size:30px; font-weight:300; color:var(--txt); letter-spacing:.04em; line-height:1; }
+  .hero-tel .tt { font-size:11px; color:var(--muted); margin-top:6px; letter-spacing:.1em; }
+
+  /* HERO VIDEO */
+  .hero-video-wrap { position:relative; z-index:2; animation:heroIn 1.1s ease .15s both; }
+  .hero-video-thumb {
+    position:relative; border-radius:10px; overflow:hidden;
+    aspect-ratio:16/9; cursor:pointer;
+    box-shadow:0 24px 60px rgba(42,157,143,0.22), 0 6px 18px rgba(0,0,0,0.1);
+    transition:box-shadow .3s;
+  }
+  .hero-video-thumb:hover { box-shadow:0 28px 70px rgba(42,157,143,0.3), 0 8px 24px rgba(0,0,0,0.12); }
+  .hero-video-thumb img { width:100%; height:100%; object-fit:cover; display:block; transition:transform .5s; }
+  .hero-video-thumb:hover img { transform:scale(1.03); }
+  .hero-video-overlay {
+    position:absolute; inset:0;
+    background:linear-gradient(to bottom, rgba(30,58,54,0.05) 0%, rgba(30,58,54,0.5) 100%);
+  }
+  .hero-play-btn {
+    position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+    width:72px; height:72px; background:rgba(255,255,255,0.96);
+    border:none; border-radius:50%; display:flex; align-items:center; justify-content:center;
+    cursor:pointer; box-shadow:0 8px 32px rgba(0,0,0,0.18);
+    transition:transform .25s, box-shadow .25s, background .25s;
+  }
+  .hero-play-btn:hover { transform:translate(-50%,-50%) scale(1.12); box-shadow:0 14px 40px rgba(0,0,0,0.22); background:var(--white); }
+  .hero-play-btn svg { margin-left:4px; }
+  .hero-video-caption {
+    position:absolute; bottom:16px; left:20px;
+    font-family:'Cormorant Garamond',serif; font-size:11px;
+    letter-spacing:.35em; color:rgba(255,255,255,.9); text-transform:uppercase;
+    text-shadow:0 1px 4px rgba(0,0,0,.3);
+  }
+  .hero-video-player { border-radius:10px; overflow:hidden; aspect-ratio:16/9; box-shadow:0 24px 60px rgba(42,157,143,0.22); }
+  .hero-video-player iframe { width:100%; height:100%; border:none; display:block; }
+
+  /* STATS */
+  .stats { background:var(--teal); display:flex; }
+  .stat-item { flex:1; padding:36px 0; text-align:center; border-right:1px solid rgba(255,255,255,.15); transition:background .3s; }
+  .stat-item:last-child { border-right:none; }
+  .stat-item:hover { background:rgba(255,255,255,.08); }
+  .stat-num { font-family:'Cormorant Garamond',serif; font-size:52px; font-weight:300; color:var(--white); line-height:1; }
+  .stat-num sup { font-size:22px; }
+  .stat-label { font-size:12px; color:rgba(255,255,255,.7); letter-spacing:.15em; margin-top:8px; }
+
+  /* SECTIONS */
+  .sec { padding:100px 52px; }
+  .sec-bg { background:var(--off); }
+  .sec-teal { background:var(--light); }
+  .sec-label { font-family:'Cormorant Garamond',serif; font-size:11px; letter-spacing:.5em; color:var(--teal); text-transform:uppercase; display:flex; align-items:center; gap:12px; margin-bottom:16px; }
+  .sec-label::before { content:''; width:28px; height:1.5px; background:var(--teal); display:block; }
+  .sec-title { font-family:'Noto Serif JP',serif; font-size:clamp(26px,3vw,42px); font-weight:300; letter-spacing:.1em; line-height:1.45; margin-bottom:18px; color:var(--txt); }
+  .sec-lead { font-size:14px; color:var(--mid); line-height:2.4; letter-spacing:.07em; max-width:560px; }
+
+  /* WHY */
+  .why-grid { display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center; margin-top:60px; }
+  .compare-table { border:1px solid var(--border); border-radius:4px; overflow:hidden; box-shadow:0 4px 24px rgba(42,157,143,0.08); }
+  .ct-head { display:grid; grid-template-columns:2fr 1.5fr 1.5fr; background:var(--teal); color:var(--white); font-size:13px; letter-spacing:.1em; }
+  .ct-head div,.ct-row div { padding:14px 18px; }
+  .ct-head div:not(:last-child),.ct-row div:not(:last-child) { border-right:1px solid rgba(255,255,255,.15); }
+  .ct-row { display:grid; grid-template-columns:2fr 1.5fr 1.5fr; border-top:1px solid var(--border); font-size:13px; background:var(--white); transition:background .2s; }
+  .ct-row:hover { background:var(--teal-bg); }
+  .ct-row div:not(:last-child) { border-right:1px solid var(--border); }
+  .ct-row .good { color:var(--teal); font-weight:500; }
+  .ct-row .bad  { color:#d9534f; }
+  .ct-head .th-coat,.ct-head .th-wax { text-align:center; }
+  .ct-head .th-wax { background:rgba(0,0,0,.15); }
+  .ct-row div:nth-child(2),.ct-row div:nth-child(3) { text-align:center; }
+  .merit-list { list-style:none; display:flex; flex-direction:column; gap:18px; margin-top:28px; }
+  .merit-list li { display:flex; align-items:flex-start; gap:14px; font-size:14px; line-height:1.9; color:var(--mid); letter-spacing:.06em; }
+  .merit-list li .ic { width:28px; height:28px; background:var(--teal-bg); border-radius:50%; display:flex; align-items:center; justify-content:center; flex-shrink:0; margin-top:2px; }
+
+  /* STRENGTHS */
+  .str-cards { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-top:60px; }
+  .str-card { background:var(--white); border:1px solid var(--border); border-radius:4px; padding:44px 34px; position:relative; overflow:hidden; transition:box-shadow .3s,transform .3s; }
+  .str-card:hover { box-shadow:0 12px 40px rgba(42,157,143,0.14); transform:translateY(-4px); }
+  .str-card::before { content:''; position:absolute; top:0; left:0; right:0; height:4px; background:var(--teal); }
+  .str-icon { width:52px; height:52px; background:var(--teal-bg); border-radius:50%; display:flex; align-items:center; justify-content:center; margin-bottom:20px; }
+  .str-card h3 { font-family:'Noto Serif JP',serif; font-size:17px; font-weight:400; letter-spacing:.1em; color:var(--txt); margin-bottom:14px; line-height:1.5; }
+  .str-card p { font-size:13px; color:var(--mid); line-height:2.2; letter-spacing:.05em; }
+
+  /* MIRROR COAT */
+  .mc-wrap { display:grid; grid-template-columns:1.1fr 1fr; gap:70px; align-items:center; }
+  .mc-points { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:36px; }
+  .mc-point { background:var(--white); border:1px solid var(--border); border-radius:4px; padding:24px 20px; display:flex; gap:14px; align-items:flex-start; }
+  .mc-dot { width:8px; height:8px; background:var(--teal); border-radius:50%; flex-shrink:0; margin-top:6px; }
+  .mc-point h4 { font-family:'Noto Serif JP',serif; font-size:14px; font-weight:400; color:var(--txt); letter-spacing:.08em; margin-bottom:6px; }
+  .mc-point p { font-size:12px; color:var(--mid); line-height:1.9; letter-spacing:.04em; }
+  .mc-side { display:flex; flex-direction:column; gap:20px; }
+  .guarantee-box { background:var(--teal); border-radius:4px; padding:48px; text-align:center; box-shadow:0 12px 40px rgba(42,157,143,0.25); }
+  .gb-num { font-family:'Cormorant Garamond',serif; font-size:80px; font-weight:300; color:var(--white); line-height:1; }
+  .gb-unit { font-size:26px; }
+  .gb-label { font-family:'Noto Serif JP',serif; font-size:16px; color:rgba(255,255,255,.85); letter-spacing:.2em; margin-top:10px; }
+  .gb-en { font-family:'Cormorant Garamond',serif; font-size:11px; letter-spacing:.4em; color:rgba(255,255,255,.5); margin-top:8px; text-transform:uppercase; }
+  .area-box { background:var(--white); border:1px solid var(--border); border-radius:4px; padding:28px 30px; }
+  .area-box h4 { font-family:'Cormorant Garamond',serif; font-size:11px; letter-spacing:.4em; color:var(--teal); text-transform:uppercase; margin-bottom:12px; }
+  .area-box p { font-size:12px; color:var(--mid); line-height:2.2; letter-spacing:.06em; }
+
+  /* FLOW */
+  .flow-steps { display:grid; grid-template-columns:repeat(4,1fr); margin-top:60px; position:relative; }
+  .flow-steps::before { content:''; position:absolute; top:36px; left:12.5%; right:12.5%; height:2px; background:repeating-linear-gradient(to right,var(--teal) 0,var(--teal) 8px,transparent 8px,transparent 16px); }
+  .flow-step { text-align:center; padding:0 24px; }
+  .flow-num { width:72px; height:72px; background:var(--teal); border-radius:50%; display:flex; align-items:center; justify-content:center; margin:0 auto 24px; font-family:'Cormorant Garamond',serif; font-size:26px; font-weight:300; color:var(--white); position:relative; z-index:1; box-shadow:0 4px 20px rgba(42,157,143,0.25); }
+  .flow-step h3 { font-family:'Noto Serif JP',serif; font-size:15px; font-weight:400; letter-spacing:.1em; color:var(--txt); margin-bottom:10px; }
+  .flow-step p { font-size:12px; color:var(--mid); line-height:2; letter-spacing:.05em; }
+
+  /* VOICES */
+  .voices-header { display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:50px; }
+  .voice-cards { display:grid; grid-template-columns:repeat(2,1fr); gap:24px; }
+  .voice-card { background:var(--white); border:1px solid var(--border); border-radius:4px; padding:40px; position:relative; overflow:hidden; transition:box-shadow .3s; }
+  .voice-card:hover { box-shadow:0 8px 32px rgba(42,157,143,0.1); }
+  .voice-card::before { content:''; position:absolute; bottom:0; left:0; right:0; height:3px; background:linear-gradient(to right,var(--teal),var(--teal-lt)); transform:scaleX(0); transform-origin:left; transition:transform .4s; }
+  .voice-card:hover::before { transform:scaleX(1); }
+  .v-quote { font-family:'Cormorant Garamond',serif; font-size:52px; color:var(--teal-bg); line-height:.8; margin-bottom:18px; }
+  .voice-card p { font-size:14px; line-height:2.3; color:var(--mid); letter-spacing:.05em; margin-bottom:24px; }
+  .v-meta { font-family:'Cormorant Garamond',serif; font-size:13px; letter-spacing:.2em; color:var(--teal); }
+
+  /* CTA */
+  .cta-sec { background:var(--teal); padding:80px 52px; display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center; }
+  .cta-content .sec-label { color:rgba(255,255,255,.7); }
+  .cta-content .sec-label::before { background:rgba(255,255,255,.5); }
+  .cta-content .sec-title { color:var(--white); }
+  .cta-content p { font-size:14px; color:rgba(255,255,255,.7); line-height:2.2; letter-spacing:.07em; }
+  .cta-actions { display:flex; flex-direction:column; gap:16px; }
+  .cta-tel-box { background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.25); border-radius:4px; padding:28px 32px; }
+  .cta-tel-box .tl { font-size:11px; letter-spacing:.35em; color:rgba(255,255,255,.65); margin-bottom:8px; }
+  .cta-tel-box .tn { font-family:'Cormorant Garamond',serif; font-size:42px; font-weight:300; color:var(--white); line-height:1; letter-spacing:.04em; }
+  .cta-tel-box .tt { font-size:11px; color:rgba(255,255,255,.5); margin-top:8px; letter-spacing:.1em; }
+  .btn-white { display:block; text-align:center; background:var(--white); color:var(--teal); padding:18px; border-radius:2px; font-family:'Noto Serif JP',serif; font-size:14px; letter-spacing:.2em; font-weight:600; text-decoration:none; transition:background .3s; }
+  .btn-white:hover { background:var(--teal-bg); }
+
+  /* FOOTER */
+  footer { background:var(--txt); padding:64px 52px 0; display:grid; grid-template-columns:2fr 1fr 1fr; gap:60px; }
+  .f-brand .fj { font-family:'Noto Serif JP',serif; font-size:20px; font-weight:600; letter-spacing:.12em; color:var(--white); display:block; margin-bottom:4px; }
+  .f-brand .fe { font-family:'Cormorant Garamond',serif; font-size:10px; letter-spacing:.45em; color:var(--teal-lt); display:block; margin-bottom:20px; text-transform:uppercase; }
+  .f-brand address { font-style:normal; font-size:12px; line-height:2.4; color:rgba(255,255,255,.45); letter-spacing:.07em; }
+  .f-nav h4 { font-family:'Cormorant Garamond',serif; font-size:11px; letter-spacing:.4em; color:var(--teal-lt); text-transform:uppercase; margin-bottom:18px; }
+  .f-nav ul { list-style:none; }
+  .f-nav ul li { margin-bottom:12px; }
+  .f-nav ul li a { font-size:12px; color:rgba(255,255,255,.45); text-decoration:none; letter-spacing:.07em; transition:color .25s; }
+  .f-nav ul li a:hover { color:var(--teal-lt); }
+  .f-bottom { background:var(--txt); border-top:1px solid rgba(255,255,255,.08); padding:20px 52px; display:flex; justify-content:space-between; align-items:center; margin-top:48px; }
+  .f-bottom p { font-size:11px; color:rgba(255,255,255,.25); letter-spacing:.12em; }
+
+  ::-webkit-scrollbar { width:4px; }
+  ::-webkit-scrollbar-track { background:var(--off); }
+  ::-webkit-scrollbar-thumb { background:var(--teal); border-radius:2px; }
+
+  /* ================================
+     HAMBURGER + RESPONSIVE
+  ================================ */
+  .menu-btn {
+    display:none; flex-direction:column; justify-content:center; gap:5px;
+    width:40px; height:40px; background:none; border:none; cursor:pointer;
+    padding:8px; border-radius:2px; position:relative; z-index:300; flex-shrink:0;
+  }
+  .menu-btn span {
+    display:block; width:22px; height:2px; background:var(--teal);
+    border-radius:1px; transition:transform .3s, opacity .3s;
+  }
+  .menu-btn.open span:nth-child(1) { transform:translateY(7px) rotate(45deg); }
+  .menu-btn.open span:nth-child(2) { opacity:0; transform:scaleX(0); }
+  .menu-btn.open span:nth-child(3) { transform:translateY(-7px) rotate(-45deg); }
+
+  @media (max-width:768px) {
+    /* HEADER */
+    header { padding:14px 20px; }
+    .menu-btn { display:flex; }
+    nav {
+      position:fixed; inset:0;
+      background:rgba(255,255,255,.97); backdrop-filter:blur(16px);
+      flex-direction:column; justify-content:center; align-items:center;
+      gap:32px; z-index:250;
+      transform:translateX(100%); transition:transform .38s cubic-bezier(0.4,0,0.2,1);
+      pointer-events:none;
+    }
+    nav.open { transform:translateX(0); pointer-events:auto; }
+    nav a { font-size:17px; letter-spacing:.15em; }
+    nav a::after { bottom:-6px; }
+    .nav-cta { padding:12px 36px !important; font-size:15px; }
+
+    /* SECTIONS */
+    .sec { padding:56px 20px; }
+    .sec-label { font-size:10px; }
+
+    /* FOOTER */
+    footer { grid-template-columns:1fr; gap:36px; padding:48px 20px 0; }
+    .f-bottom { padding:18px 20px; flex-direction:column; gap:8px; text-align:center; }
+
+    /* CTA */
+    .cta-sec { grid-template-columns:1fr; gap:36px; padding:60px 20px; }
+    .cta-tel-box .tn { font-size:32px; }
+
+    /* HERO */
+    .hero { grid-template-columns:1fr; padding:110px 20px 60px; gap:40px; min-height:auto; }
+    .hero::before { display:none; }
+    .hero-title { font-size:32px; }
+    .hero-sub { font-size:13px; }
+    .hero-btns { flex-direction:column; gap:12px; }
+    .btn-main, .btn-outline { width:100%; justify-content:center; padding:14px 20px; }
+    .hero-tel { display:block; }
+    .hero-play-btn { width:60px; height:60px; }
+
+    /* STATS */
+    .stats { flex-wrap:wrap; }
+    .stat-item { flex:0 0 50%; border-right:none; border-bottom:1px solid rgba(255,255,255,.15); }
+    .stat-item:nth-child(odd) { border-right:1px solid rgba(255,255,255,.15); }
+    .stat-num { font-size:38px; }
+
+    /* WHY */
+    .why-grid { grid-template-columns:1fr; gap:36px; margin-top:36px; }
+
+    /* STRENGTHS */
+    .str-cards { grid-template-columns:1fr; gap:16px; margin-top:36px; }
+
+    /* MIRROR COAT */
+    .mc-wrap { grid-template-columns:1fr; gap:36px; }
+    .mc-points { grid-template-columns:1fr 1fr; gap:12px; margin-top:24px; }
+
+    /* FLOW */
+    .flow-steps { grid-template-columns:1fr 1fr; gap:36px; }
+    .flow-steps::before { display:none; }
+
+    /* VOICES */
+    .voices-header { flex-direction:column; align-items:flex-start; gap:16px; margin-bottom:32px; }
+    .voice-cards { grid-template-columns:1fr; gap:16px; }
+  }
+
+  @media (max-width:480px) {
+    .sec { padding:44px 16px; }
+    footer { padding:40px 16px 0; }
+    .f-bottom { padding:16px; }
+    .cta-sec { padding:48px 16px; }
+    .hero-title { font-size:26px; }
+    .hero-tel { display:none; }
+    .mc-points { grid-template-columns:1fr; }
+    .flow-steps { grid-template-columns:1fr; }
+    .stat-item { flex:0 0 100%; border-right:none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <div class="logo-icon">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="1" stroke="white" stroke-width="1.5"/><path d="M3 12h18M12 3v18" stroke="white" stroke-width="1.5" opacity=".5"/><circle cx="12" cy="12" r="3" fill="white"/></svg>
+    </div>
+    <div>
+      <span class="logo-en">Floor Coating Specialist</span>
+      <span class="logo-ja">丸忠</span>
+    </div>
+  </div>
+  <nav>
+    <a href="coating.html">コーティングとは</a>
+    <a href="mirrorcoat.html">ミラーコート</a>
+    <a href="glassfilm.html">ガラスフィルム</a>
+    <a href="antibacterial.html">防カビ・抗菌</a>
+    <a href="voices.html">お客様の声</a>
+    <a href="faq.html">よくある質問</a>
+    <a href="#cta" class="nav-cta">お問い合わせ</a>
+  </nav>
+  <button class="menu-btn" aria-label="メニューを開く">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<!-- HERO + VIDEO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge"><span></span>Okinawa Floor Coating</div>
+    <h1 class="hero-title">新築の輝きを、<br><strong>ずっと続ける。</strong></h1>
+    <p class="hero-sub">創業54年・施工実績2,000件以上。<br>沖縄県内のフロアコーティング専門店として、<br>大切な住まいの床を長期にわたり守ります。</p>
+    <div class="hero-btns">
+      <a href="#" class="btn-main">体感ルームを予約する <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a href="#" class="btn-outline">施工事例を見る</a>
+    </div>
+    <div class="hero-tel">
+      <p class="tl">FREE CALL</p>
+      <p class="tn">0120-00-6848</p>
+      <p class="tt">受付 8:30〜17:30（土日祝除く）</p>
+    </div>
+  </div>
+  <div class="hero-video-wrap">
+    <div class="hero-video-player" id="heroPlayer">
+      <iframe
+        src="https://www.youtube.com/embed/mVNQ18PQPq8?autoplay=1&mute=1&loop=1&playlist=mVNQ18PQPq8&controls=1&rel=0&modestbranding=1&playsinline=1"
+        allow="autoplay; encrypted-media; fullscreen"
+        allowfullscreen>
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat-item"><div class="stat-num">54<sup>年</sup></div><div class="stat-label">創業からの歴史</div></div>
+  <div class="stat-item"><div class="stat-num">2,000<sup>+</sup></div><div class="stat-label">施工実績件数</div></div>
+  <div class="stat-item"><div class="stat-num">10<sup>年</sup></div><div class="stat-label">品質保証期間</div></div>
+  <div class="stat-item"><div class="stat-num">0</div><div class="stat-label">有害物質不使用</div></div>
+</div>
+
+<!-- WHY -->
+<section class="sec sec-bg">
+  <div class="sec-label">Why Floor Coating</div>
+  <h2 class="sec-title">なぜフロアコーティングが<br>必要なのか</h2>
+  <div class="why-grid">
+    <div class="compare-table">
+      <div class="ct-head">
+        <div>比較項目</div><div class="th-coat">フロアコーティング</div><div class="th-wax" style="background:rgba(0,0,0,.15)">ワックス</div>
+      </div>
+      <div class="ct-row"><div>耐久性</div><div class="good">10年以上</div><div class="bad">5〜6ヶ月</div></div>
+      <div class="ct-row"><div>防水・防汚</div><div class="good">◎ 優れている</div><div class="bad">△ 弱い</div></div>
+      <div class="ct-row"><div>滑り止め</div><div class="good">◎ 効果大</div><div class="bad">✕ なし</div></div>
+      <div class="ct-row"><div>有害物質</div><div class="good">含まない</div><div class="bad">含む場合あり</div></div>
+      <div class="ct-row"><div>日常のお掃除</div><div class="good">◎ 簡単</div><div class="bad">△ 手間あり</div></div>
+      <div class="ct-row"><div>長期コスト</div><div class="good">◎ 経済的</div><div class="bad">△ 繰り返し費用</div></div>
+    </div>
+    <div>
+      <div class="sec-label">Merit</div>
+      <h3 class="sec-title">床は、資産です。<br>長期的に守る選択を。</h3>
+      <p class="sec-lead">ワックスは水・熱に弱く短期間で剥がれてしまいます。フロアコーティングなら一度の施工で長期保護。日常のメンテナンスも格段に楽になります。</p>
+      <ul class="merit-list">
+        <li><span class="ic"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7l4 4 6-7" stroke="#2a9d8f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>汚れをはじくからお掃除が格段にラクに</li>
+        <li><span class="ic"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7l4 4 6-7" stroke="#2a9d8f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>滑り止め効果で高齢者・ペットにも安心</li>
+        <li><span class="ic"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7l4 4 6-7" stroke="#2a9d8f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>住まいの資産価値を長期にわたり維持</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- STRENGTHS -->
+<section class="sec">
+  <div class="sec-label">Our Strengths</div>
+  <h2 class="sec-title">丸忠が選ばれる理由</h2>
+  <div class="str-cards">
+    <div class="str-card">
+      <div class="str-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2a9d8f" stroke-width="1.5" stroke-linecap="round"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div>
+      <h3>沖縄県内企業だから<br>迅速な対応が可能</h3>
+      <p>地元・沖縄に根ざした企業だから、施工後のアフターフォローも安心。何かあればすぐにお伺いします。県外からの不動産オーナー様にも対応しております。</p>
+    </div>
+    <div class="str-card">
+      <div class="str-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2a9d8f" stroke-width="1.5" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></div>
+      <h3>自社体感ルーム完備<br>施工後を事前に確認</h3>
+      <p>施工後の仕上がりを実際に体験できる専用ルームをご用意。見て・触れて・確かめてからご依頼いただけます。</p>
+    </div>
+    <div class="str-card">
+      <div class="str-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2a9d8f" stroke-width="1.5" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+      <h3>安心の10年保証<br>万全のサポート体制</h3>
+      <p>施工後も長期にわたって品質を保証します。万が一の際も責任を持って対応。お客様の大切な住まいを守り続けます。</p>
+    </div>
+  </div>
+</section>
+
+<!-- MIRROR COAT -->
+<section class="sec sec-teal">
+  <div class="mc-wrap">
+    <div>
+      <div class="sec-label">Our Product</div>
+      <h2 class="sec-title">丸忠のフロアコーティング<br>「ミラーコート」</h2>
+      <p class="sec-lead">有害物質を一切含まない安全な素材で作られた「ミラーコート」。乳幼児やペットのいるご家庭でも安心してお使いいただけます。</p>
+      <div class="mc-points">
+        <div class="mc-point"><span class="mc-dot"></span><div><h4>汚れをはじく</h4><p>水・油が床に浸みこまず、お掃除がラクに</p></div></div>
+        <div class="mc-point"><span class="mc-dot"></span><div><h4>滑らない</h4><p>高齢者・ペットにも安心の滑り止め効果</p></div></div>
+        <div class="mc-point"><span class="mc-dot"></span><div><h4>有害物質ゼロ</h4><p>乳幼児・ペットがいるご家庭にも安全</p></div></div>
+        <div class="mc-point"><span class="mc-dot"></span><div><h4>多用途に対応</h4><p>水まわり・玄関タイル・壁紙にも施工可</p></div></div>
+      </div>
+    </div>
+    <div class="mc-side">
+      <div class="guarantee-box">
+        <div class="gb-num">10<span class="gb-unit">年</span></div>
+        <div class="gb-label">品質保証</div>
+        <div class="gb-en">Quality Guarantee</div>
+      </div>
+      <div class="area-box">
+        <h4>Service Area</h4>
+        <p>沖縄本島全域（北部・中部・南部）<br>離島もご相談ください<br>県外からの沖縄不動産オーナー様も歓迎</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FLOW -->
+<section class="sec sec-bg">
+  <div style="text-align:center">
+    <div class="sec-label" style="justify-content:center;margin-bottom:16px"><span style="width:28px;height:1.5px;background:var(--teal);display:block"></span>Flow</div>
+    <h2 class="sec-title">ご依頼から施工までの流れ</h2>
+  </div>
+  <div class="flow-steps">
+    <div class="flow-step"><div class="flow-num">01</div><h3>お問い合わせ</h3><p>お電話またはメールフォームからお気軽にどうぞ</p></div>
+    <div class="flow-step"><div class="flow-num">02</div><h3>体感ルーム見学</h3><p>実際の施工後の状態を事前にご確認いただけます</p></div>
+    <div class="flow-step"><div class="flow-num">03</div><h3>お見積り・ご提案</h3><p>お部屋の状態に合わせた最適なプランをご提案</p></div>
+    <div class="flow-step"><div class="flow-num">04</div><h3>施工・アフターケア</h3><p>丁寧な施工後も長期保証でしっかりサポート</p></div>
+  </div>
+</section>
+
+<!-- VOICES -->
+<section class="sec">
+  <div class="voices-header">
+    <div><div class="sec-label">Customer Voices</div><h2 class="sec-title">お客様の声</h2></div>
+    <a href="#" style="font-size:13px;color:var(--teal);text-decoration:none;letter-spacing:.12em;border-bottom:1px solid var(--teal);padding-bottom:2px">すべての声を見る →</a>
+  </div>
+  <div class="voice-cards">
+    <div class="voice-card"><div class="v-quote">"</div><p>お引越し前にLDKのみ施工しましたが、生活してみてミラーコートの良さを実感。家具購入前に全室施工してもらいました。お掃除がラクで、ワックスでは出ない光沢とツヤが本当にキレイです。</p><div class="v-meta">那覇市 K 様</div></div>
+    <div class="voice-card"><div class="v-quote">"</div><p>購入したマンションを賃貸に出す際、必ずミラーコートをお願いしています。床の状態が長く保たれることで入居者の評判も良く、資産価値の維持にもつながっています。</p><div class="v-meta">那覇市 M 様（複数物件オーナー）</div></div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-sec">
+  <div class="cta-content">
+    <div class="sec-label">Contact</div>
+    <h2 class="sec-title">些細なことでも<br>お気軽にご相談ください</h2>
+    <p>体感ルームのご予約・お見積り・施工内容のご相談など、専門スタッフが丁寧にご対応いたします。</p>
+  </div>
+  <div class="cta-actions">
+    <div class="cta-tel-box">
+      <div class="tl">FREE CALL</div>
+      <div class="tn">0120-00-6848</div>
+      <div class="tt">受付 8:30〜17:30（土日祝除く）</div>
+    </div>
+    <a href="#" class="btn-white">メールでお問い合わせ</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="f-brand">
+    <span class="fj">丸忠</span>
+    <span class="fe">Floor Coating Specialist</span>
+    <address>〒901-2131<br>沖縄県浦添市牧港５丁目１９－８<br>Tel : 098-877-6848</address>
+  </div>
+  <div class="f-nav">
+    <h4>Knowledge</h4>
+    <ul>
+      <li><a href="#">コーティングとワックスの違い</a></li>
+      <li><a href="#">メリット・デメリット</a></li>
+      <li><a href="#">塗料の種類と違い</a></li>
+    </ul>
+  </div>
+  <div class="f-nav">
+    <h4>Company</h4>
+    <ul>
+      <li><a href="#">施工の流れ</a></li>
+      <li><a href="#">お客様の声</a></li>
+      <li><a href="#">よくある質問</a></li>
+      <li><a href="#">会社概要</a></li>
+      <li><a href="#">お問い合わせ</a></li>
+    </ul>
+  </div>
+</footer>
+<div class="f-bottom">
+  <p>© 2024 丸忠 Floor Coating Specialist. All Rights Reserved.</p>
+  <p style="font-family:'Cormorant Garamond',serif;font-size:12px;color:rgba(255,255,255,.2);letter-spacing:.2em">MIRRORCOAT · OKINAWA</p>
+</div>
+
+<script>
+  const menuBtn = document.querySelector('.menu-btn');
+  const navMenu = document.querySelector('nav');
+  menuBtn.addEventListener('click', () => {
+    menuBtn.classList.toggle('open');
+    navMenu.classList.toggle('open');
+    document.body.style.overflow = navMenu.classList.contains('open') ? 'hidden' : '';
+  });
+  navMenu.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      menuBtn.classList.remove('open');
+      navMenu.classList.remove('open');
+      document.body.style.overflow = '';
+    });
+  });
+</script>
+</body>
+</html>

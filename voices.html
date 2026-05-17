@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>お客様の声｜丸忠 沖縄のフロアコーティング専門店</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Noto+Serif+JP:wght@300;400;600&family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --teal:    #2a9d8f;
+    --teal-lt: #52b8ac;
+    --teal-bg: #e8f7f5;
+    --gold:    #c9a84c;
+    --gold-lt: #e8c97a;
+    --white:   #ffffff;
+    --off:     #f7faf9;
+    --light:   #eef6f5;
+    --txt:     #1e3a36;
+    --mid:     #4d7570;
+    --muted:   #8aafaa;
+    --border:  rgba(42,157,143,0.15);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { font-family:'Noto Sans JP',sans-serif; background:var(--white); color:var(--txt); overflow-x:hidden; }
+
+  /* HEADER */
+  header {
+    position:fixed; top:0; left:0; right:0; z-index:200;
+    display:flex; justify-content:space-between; align-items:center;
+    padding:18px 52px;
+    background:rgba(255,255,255,0.94); backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--border);
+    box-shadow:0 2px 24px rgba(42,157,143,0.06);
+  }
+  .logo { display:flex; align-items:center; gap:14px; text-decoration:none; }
+  .logo-icon { width:44px; height:44px; background:var(--teal); display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .logo-en { font-family:'Cormorant Garamond',serif; font-size:10px; letter-spacing:.45em; color:var(--teal); text-transform:uppercase; display:block; }
+  .logo-ja { font-family:'Noto Serif JP',serif; font-size:20px; font-weight:600; letter-spacing:.12em; color:var(--txt); display:block; line-height:1.1; }
+  nav { display:flex; gap:32px; align-items:center; }
+  nav a { font-size:13px; font-weight:500; letter-spacing:.08em; color:var(--mid); text-decoration:none; position:relative; transition:color .25s; }
+  nav a::after { content:''; position:absolute; bottom:-4px; left:0; right:0; height:2px; background:var(--teal); transform:scaleX(0); transition:transform .25s; }
+  nav a:hover { color:var(--teal); }
+  nav a:hover::after { transform:scaleX(1); }
+  nav a.active { color:var(--teal); }
+  nav a.active::after { transform:scaleX(1); }
+  .nav-cta { background:var(--teal); color:var(--white)!important; padding:10px 26px; border-radius:2px; letter-spacing:.12em!important; transition:background .25s!important; }
+  .nav-cta::after { display:none!important; }
+  .nav-cta:hover { background:var(--teal-lt)!important; }
+
+  /* PAGE HERO */
+  .page-hero {
+    padding-top:80px; min-height:400px;
+    background:linear-gradient(135deg, var(--off) 0%, var(--teal-bg) 100%);
+    display:flex; align-items:flex-end; position:relative; overflow:hidden;
+  }
+  .page-hero::before {
+    content:'"';
+    position:absolute; right:80px; top:50%; transform:translateY(-56%);
+    font-family:'Cormorant Garamond',serif; font-size:360px; font-weight:300;
+    color:rgba(42,157,143,0.06); line-height:1; pointer-events:none;
+  }
+  .page-hero-inner { position:relative; z-index:2; padding:72px 52px 68px; animation:heroIn 1s ease both; }
+  @keyframes heroIn { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+  .breadcrumb { display:flex; align-items:center; gap:10px; margin-bottom:28px; font-size:12px; color:var(--muted); letter-spacing:.08em; }
+  .breadcrumb a { color:var(--teal); text-decoration:none; }
+  .breadcrumb a:hover { text-decoration:underline; }
+  .page-hero-label { font-family:'Cormorant Garamond',serif; font-size:11px; letter-spacing:.5em; color:var(--teal); text-transform:uppercase; display:flex; align-items:center; gap:12px; margin-bottom:16px; }
+  .page-hero-label::before { content:''; width:28px; height:1.5px; background:var(--teal); display:block; }
+  .page-hero-title { font-family:'Noto Serif JP',serif; font-size:clamp(30px,4vw,50px); font-weight:300; letter-spacing:.1em; line-height:1.4; color:var(--txt); margin-bottom:18px; }
+  .page-hero-title strong { font-weight:600; color:var(--teal); }
+  .page-hero-lead { font-size:14px; color:var(--mid); line-height:2.3; letter-spacing:.07em; max-width:540px; }
+
+  /* STATS BAR */
+  .stats-bar { background:var(--teal); display:flex; }
+  .stat-item { flex:1; padding:30px 0; text-align:center; border-right:1px solid rgba(255,255,255,.15); transition:background .3s; }
+  .stat-item:last-child { border-right:none; }
+  .stat-item:hover { background:rgba(255,255,255,.08); }
+  .stat-num { font-family:'Cormorant Garamond',serif; font-size:44px; font-weight:300; color:var(--white); line-height:1; }
+  .stat-num sup { font-size:18px; }
+  .stat-label { font-size:11px; color:rgba(255,255,255,.7); letter-spacing:.15em; margin-top:6px; }
+
+  /* FILTER */
+  .filter-bar { background:var(--white); border-bottom:1px solid var(--border); padding:0 52px; display:flex; align-items:center; gap:12px; overflow-x:auto; }
+  .filter-label { font-size:11px; letter-spacing:.2em; color:var(--muted); white-space:nowrap; padding:18px 0; margin-right:4px; }
+  .filter-btn { font-size:12px; letter-spacing:.1em; color:var(--mid); background:none; border:1px solid var(--border); border-radius:2px; padding:7px 18px; cursor:pointer; white-space:nowrap; transition:background .2s, color .2s, border-color .2s; }
+  .filter-btn:hover, .filter-btn.on { background:var(--teal); color:var(--white); border-color:var(--teal); }
+
+  /* VOICES GRID */
+  .voices-sec { padding:72px 52px; background:var(--off); }
+  .voices-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:24px; }
+
+  /* VOICE CARD */
+  .voice-card {
+    background:var(--white); border:1px solid var(--border); border-radius:4px;
+    padding:40px 40px 32px; position:relative; overflow:hidden;
+    display:flex; flex-direction:column; gap:0;
+    transition:box-shadow .3s, transform .3s;
+  }
+  .voice-card:hover { box-shadow:0 10px 38px rgba(42,157,143,0.12); transform:translateY(-3px); }
+  .voice-card::after {
+    content:''; position:absolute; bottom:0; left:0; right:0; height:3px;
+    background:linear-gradient(to right, var(--teal), var(--teal-lt));
+    transform:scaleX(0); transform-origin:left; transition:transform .4s;
+  }
+  .voice-card:hover::after { transform:scaleX(1); }
+
+  /* featured card spans 2 cols */
+  .voice-card.featured { grid-column:span 2; display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:center; }
+  .voice-card.featured .v-text { border-right:1px solid var(--border); padding-right:48px; }
+
+  .v-quote { font-family:'Cormorant Garamond',serif; font-size:56px; color:var(--teal-bg); line-height:.8; margin-bottom:16px; }
+  .v-stars { display:flex; gap:4px; margin-bottom:16px; }
+  .v-star { color:var(--gold); font-size:16px; }
+  .v-body { font-size:14px; line-height:2.4; color:var(--mid); letter-spacing:.05em; margin-bottom:24px; flex:1; }
+  .v-divider { width:32px; height:1.5px; background:var(--border); margin-bottom:18px; }
+  .v-meta { display:flex; align-items:flex-end; justify-content:space-between; gap:16px; }
+  .v-name { font-family:'Noto Serif JP',serif; font-size:14px; font-weight:400; color:var(--txt); letter-spacing:.1em; }
+  .v-detail { font-size:11px; color:var(--muted); letter-spacing:.08em; margin-top:3px; line-height:1.8; }
+  .v-tag { display:inline-block; font-size:10px; letter-spacing:.12em; color:var(--teal); background:var(--teal-bg); border:1px solid rgba(42,157,143,0.2); border-radius:2px; padding:3px 10px; white-space:nowrap; align-self:flex-start; }
+
+  /* featured extra content */
+  .v-points { list-style:none; display:flex; flex-direction:column; gap:14px; }
+  .v-points li { display:flex; align-items:flex-start; gap:12px; font-size:13px; color:var(--mid); line-height:1.9; letter-spacing:.05em; }
+  .v-points li .ic { width:22px; height:22px; background:var(--teal); border-radius:50%; display:flex; align-items:center; justify-content:center; flex-shrink:0; margin-top:1px; }
+  .v-featured-label { font-family:'Cormorant Garamond',serif; font-size:11px; letter-spacing:.45em; color:var(--gold); text-transform:uppercase; display:flex; align-items:center; gap:10px; margin-bottom:20px; }
+  .v-featured-label::before { content:''; width:20px; height:1px; background:var(--gold); }
+
+  /* CTA */
+  .cta-sec { background:var(--teal); padding:80px 52px; display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center; }
+  .cta-content .sec-label-wh { font-family:'Cormorant Garamond',serif; font-size:11px; letter-spacing:.5em; color:rgba(255,255,255,.65); text-transform:uppercase; display:flex; align-items:center; gap:12px; margin-bottom:16px; }
+  .cta-content .sec-label-wh::before { content:''; width:28px; height:1.5px; background:rgba(255,255,255,.5); display:block; }
+  .cta-content h2 { font-family:'Noto Serif JP',serif; font-size:clamp(22px,2.8vw,36px); font-weight:300; letter-spacing:.1em; line-height:1.5; color:var(--white); margin-bottom:16px; }
+  .cta-content p { font-size:14px; color:rgba(255,255,255,.7); line-height:2.2; letter-spacing:.07em; }
+  .cta-actions { display:flex; flex-direction:column; gap:16px; }
+  .cta-tel-box { background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.25); border-radius:4px; padding:28px 32px; }
+  .cta-tel-box .tl { font-size:11px; letter-spacing:.35em; color:rgba(255,255,255,.65); margin-bottom:8px; }
+  .cta-tel-box .tn { font-family:'Cormorant Garamond',serif; font-size:42px; font-weight:300; color:var(--white); line-height:1; letter-spacing:.04em; }
+  .cta-tel-box .tt { font-size:11px; color:rgba(255,255,255,.5); margin-top:8px; letter-spacing:.1em; }
+  .btn-white { display:inline-flex; align-items:center; justify-content:center; gap:10px; text-align:center; background:var(--white); color:var(--teal); padding:18px; border-radius:2px; font-family:'Noto Serif JP',serif; font-size:14px; letter-spacing:.2em; font-weight:600; text-decoration:none; transition:background .3s, transform .3s; }
+  .btn-white:hover { background:var(--teal-bg); transform:translateY(-2px); }
+  .btn-outline-wh { display:inline-flex; align-items:center; justify-content:center; gap:8px; background:transparent; color:var(--white); border:2px solid rgba(255,255,255,.5); padding:16px; border-radius:2px; font-family:'Noto Serif JP',serif; font-size:14px; letter-spacing:.2em; font-weight:600; text-decoration:none; transition:background .3s, border-color .3s; }
+  .btn-outline-wh:hover { background:rgba(255,255,255,.1); border-color:rgba(255,255,255,.8); }
+
+  /* FOOTER */
+  footer { background:var(--txt); padding:64px 52px 0; display:grid; grid-template-columns:2fr 1fr 1fr; gap:60px; }
+  .f-brand .fj { font-family:'Noto Serif JP',serif; font-size:20px; font-weight:600; letter-spacing:.12em; color:var(--white); display:block; margin-bottom:4px; }
+  .f-brand .fe { font-family:'Cormorant Garamond',serif; font-size:10px; letter-spacing:.45em; color:var(--teal-lt); display:block; margin-bottom:20px; text-transform:uppercase; }
+  .f-brand address { font-style:normal; font-size:12px; line-height:2.4; color:rgba(255,255,255,.45); letter-spacing:.07em; }
+  .f-nav h4 { font-family:'Cormorant Garamond',serif; font-size:11px; letter-spacing:.4em; color:var(--teal-lt); text-transform:uppercase; margin-bottom:18px; }
+  .f-nav ul { list-style:none; }
+  .f-nav ul li { margin-bottom:12px; }
+  .f-nav ul li a { font-size:12px; color:rgba(255,255,255,.45); text-decoration:none; letter-spacing:.07em; transition:color .25s; }
+  .f-nav ul li a:hover { color:var(--teal-lt); }
+  .f-bottom { background:var(--txt); border-top:1px solid rgba(255,255,255,.08); padding:20px 52px; display:flex; justify-content:space-between; align-items:center; margin-top:48px; }
+  .f-bottom p { font-size:11px; color:rgba(255,255,255,.25); letter-spacing:.12em; }
+
+  ::-webkit-scrollbar { width:4px; }
+  ::-webkit-scrollbar-track { background:var(--off); }
+  ::-webkit-scrollbar-thumb { background:var(--teal); border-radius:2px; }
+
+  /* ================================
+     HAMBURGER + RESPONSIVE
+  ================================ */
+  .menu-btn {
+    display:none; flex-direction:column; justify-content:center; gap:5px;
+    width:40px; height:40px; background:none; border:none; cursor:pointer;
+    padding:8px; border-radius:2px; position:relative; z-index:300; flex-shrink:0;
+  }
+  .menu-btn span {
+    display:block; width:22px; height:2px; background:var(--teal);
+    border-radius:1px; transition:transform .3s, opacity .3s;
+  }
+  .menu-btn.open span:nth-child(1) { transform:translateY(7px) rotate(45deg); }
+  .menu-btn.open span:nth-child(2) { opacity:0; transform:scaleX(0); }
+  .menu-btn.open span:nth-child(3) { transform:translateY(-7px) rotate(-45deg); }
+
+  @media (max-width:768px) {
+    /* HEADER */
+    header { padding:14px 20px; }
+    .menu-btn { display:flex; }
+    nav {
+      position:fixed; inset:0;
+      background:rgba(255,255,255,.97); backdrop-filter:blur(16px);
+      flex-direction:column; justify-content:center; align-items:center;
+      gap:32px; z-index:250;
+      transform:translateX(100%); transition:transform .38s cubic-bezier(0.4,0,0.2,1);
+      pointer-events:none;
+    }
+    nav.open { transform:translateX(0); pointer-events:auto; }
+    nav a { font-size:17px; letter-spacing:.15em; }
+    nav a::after { bottom:-6px; }
+    .nav-cta { padding:12px 36px !important; font-size:15px; }
+
+    /* SECTIONS */
+    .sec { padding:56px 20px; }
+    .sec-label { font-size:10px; }
+
+    /* FOOTER */
+    footer { grid-template-columns:1fr; gap:36px; padding:48px 20px 0; }
+    .f-bottom { padding:18px 20px; flex-direction:column; gap:8px; text-align:center; }
+
+    /* CTA */
+    .cta-sec { grid-template-columns:1fr; gap:36px; padding:60px 20px; }
+    .cta-tel-box .tn { font-size:32px; }
+
+    /* PAGE HERO */
+    .page-hero-inner { padding:60px 20px 56px; }
+    .page-hero-title { font-size:28px; }
+
+    /* STATS BAR */
+    .stats-bar { flex-wrap:wrap; }
+    .stat-item { flex:0 0 50%; border-right:none; border-bottom:1px solid rgba(255,255,255,.15); }
+    .stat-item:nth-child(odd) { border-right:1px solid rgba(255,255,255,.15); }
+    .stat-num { font-size:36px; }
+
+    /* FILTER */
+    .filter-bar { padding:0 12px; gap:8px; }
+    .filter-btn { padding:6px 14px; }
+
+    /* VOICES */
+    .voices-sec { padding:48px 20px; }
+    .voices-grid { grid-template-columns:1fr; gap:16px; }
+    .voice-card { padding:28px 24px 24px; }
+    .voice-card.featured { grid-column:span 1; display:flex; flex-direction:column; gap:28px; }
+    .voice-card.featured .v-text { border-right:none; padding-right:0; border-bottom:1px solid var(--border); padding-bottom:28px; }
+  }
+
+  @media (max-width:480px) {
+    .sec { padding:44px 16px; }
+    footer { padding:40px 16px 0; }
+    .f-bottom { padding:16px; }
+    .cta-sec { padding:48px 16px; }
+    .page-hero-title { font-size:24px; }
+    .stat-item { flex:0 0 100%; border-right:none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <a href="index.html" class="logo">
+    <div class="logo-icon">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="1" stroke="white" stroke-width="1.5"/><path d="M3 12h18M12 3v18" stroke="white" stroke-width="1.5" opacity=".5"/><circle cx="12" cy="12" r="3" fill="white"/></svg>
+    </div>
+    <div>
+      <span class="logo-en">Floor Coating Specialist</span>
+      <span class="logo-ja">丸忠</span>
+    </div>
+  </a>
+  <nav>
+    <a href="coating.html">コーティングとは</a>
+    <a href="mirrorcoat.html">ミラーコート</a>
+    <a href="glassfilm.html">ガラスフィルム</a>
+    <a href="antibacterial.html">防カビ・抗菌</a>
+    <a href="voices.html" class="active">お客様の声</a>
+    <a href="faq.html">よくある質問</a>
+    <a href="#cta" class="nav-cta">お問い合わせ</a>
+  </nav>
+  <button class="menu-btn" aria-label="メニューを開く">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="page-hero-inner">
+    <div class="breadcrumb">
+      <a href="index.html">ホーム</a>
+      <span>›</span>
+      <span>お客様の声</span>
+    </div>
+    <div class="page-hero-label">Customer Voices</div>
+    <h1 class="page-hero-title">お客様の声<br><strong>2,000件以上の実績</strong>から</h1>
+    <p class="page-hero-lead">沖縄県内各地のお客様から寄せられた、率直なご意見・ご感想をご紹介します。新築一戸建て・マンション・賃貸オーナーなど、さまざまなシーンでミラーコートが選ばれています。</p>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stat-item"><div class="stat-num">2,000<sup>+</sup></div><div class="stat-label">施工実績件数</div></div>
+  <div class="stat-item"><div class="stat-num">54<sup>年</sup></div><div class="stat-label">創業からの歴史</div></div>
+  <div class="stat-item">
+    <div class="stat-num" style="display:flex;align-items:center;justify-content:center;gap:4px">
+      <span style="color:var(--gold-lt);font-size:32px">★★★★★</span>
+    </div>
+    <div class="stat-label">平均評価</div>
+  </div>
+  <div class="stat-item"><div class="stat-num">98<sup>%</sup></div><div class="stat-label">お客様満足度</div></div>
+</div>
+
+<!-- FILTER -->
+<div class="filter-bar">
+  <span class="filter-label">絞り込み：</span>
+  <button class="filter-btn on">すべて</button>
+  <button class="filter-btn">新築一戸建て</button>
+  <button class="filter-btn">マンション</button>
+  <button class="filter-btn">賃貸オーナー</button>
+  <button class="filter-btn">リフォーム</button>
+  <button class="filter-btn">ペット・お子様</button>
+</div>
+
+<!-- VOICES -->
+<section class="voices-sec">
+  <div class="voices-grid">
+
+    <!-- 1: featured -->
+    <div class="voice-card featured">
+      <div class="v-text">
+        <div class="v-featured-label">Pick Up Voice</div>
+        <div class="v-quote">"</div>
+        <div class="v-stars">
+          <span class="v-star">★</span><span class="v-star">★</span><span class="v-star">★</span><span class="v-star">★</span><span class="v-star">★</span>
+        </div>
+        <p class="v-body">お引越し前にLDKのみ施工しましたが、生活してみてミラーコートの良さを実感し、家具購入前に全室施工していただきました。お掃除がラクで、ワックスでは出ない光沢とツヤが本当にキレイです。子どもが走り回っても床に傷がつかず、フローリングが新築のままの状態を保っています。施工スタッフの方も丁寧で、アフターケアも安心です。</p>
+        <div class="v-divider"></div>
+        <div class="v-meta">
+          <div>
+            <div class="v-name">那覇市 K 様</div>
+            <div class="v-detail">新築一戸建て・全室施工<br>施工年：2023年</div>
+          </div>
+          <span class="v-tag">新築一戸建て</span>
+        </div>
+      </div>
+      <div>
+        <div class="v-featured-label">施工後の変化</div>
+        <ul class="v-points">
+          <li>
+            <span class="ic"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5l2.5 2.5 4-4" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            毎朝の床掃除が水拭き一回で完了するように
+          </li>
+          <li>
+            <span class="ic"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5l2.5 2.5 4-4" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            子どものいたずら・ペットの爪傷が一切つかない
+          </li>
+          <li>
+            <span class="ic"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5l2.5 2.5 4-4" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            2年が経過した現在も鏡面の光沢が続いている
+          </li>
+          <li>
+            <span class="ic"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5l2.5 2.5 4-4" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            体感ルームで確かめてから依頼できたので安心だった
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 2 -->
+    <div class="voice-card">
+      <div class="v-quote">"</div>
+      <div class="v-stars">
+        <span class="v-star">★</span><span class="v-star">★</span><span class="v-star">★</span><span class="v-star">★</span><span class="v-star">★</span>
+      </div>
+      <p class="v-body">購入したマンションを賃貸に出す際、必ずミラーコートをお願いしています。床の状態が長く保たれることで入居者の評判も良く、資産価値の維持にもつながっています。退去時の原状回復費用が大幅に減ったのも嬉しい誤算でした。複数物件を管理していますが、毎回丁寧に対応していただいています。</p>
+      <div class="v-divider"></div>
+      <div class="v-meta">
+        <div>
+          <div class="v-name">那覇市 M 様</div>
+          <div class="v-detail">賃貸マンション・複数物件オーナー<br>施工年：2021年〜継続中</div>
+        </div>
+        <span class="v-tag">賃貸オーナー</span>
+      </div>
+    </div>
+
+    <!-- 3 -->
+    <div class="voice-card">
+      <div class="v-quote">"</div>
+      <div class="v-stars">
+        <span class="v-star">★</span><span class="v-star">★</span><span class="v-star">★</span><span class="v-star">★</span><span class="v-star">★</span>
+      </div>
+      <p class="v-body">高齢の両親と同居しているため、滑り止め効果が決め手でした。体感ルームで実際に歩いてみたところ、素足でもしっかりグリップする感触に驚きました。施工後は両親も「安心して歩ける」と喜んでいます。ペットの犬も走り回っても滑らなくなり、家族全員に喜ばれています。</p>
+      <div class="v-divider"></div>
+      <div class="v-meta">
+        <div>
+          <div class="v-name">浦添市 T 様</div>
+          <div class="v-detail">新築一戸建て・LDK＋廊下施工<br>施工年：2024年</div>
+        </div>
+        <span class="v-tag">ペット・お子様</span>
+      </div>
+    </div>
+
+    <!-- 4 -->
+    <div class="voice-card">
+      <div class="v-quote">"</div>
+      <div class="v-stars">
+        <span class="v-star">★</span><span class="v-star">★</span><span class="v-star">★</span><span class="v-star">★</span><span class="v-star">★</span>
+      </div>
+      <p class="v-body">中古マンションをリノベーションした際に施工しました。築20年の床が、まるで新築のようなツヤと輝きを取り戻し、内覧に来た方から「本当にリノベーション物件？」と驚かれました。コーティングとワックスの違いを体感ルームで比較できたので、納得してお願いできました。</p>
+      <div class="v-divider"></div>
+      <div class="v-meta">
+        <div>
+          <div class="v-name">宜野湾市 S 様</div>
+          <div class="v-detail">中古マンション・リノベーション全室<br>施工年：2023年</div>
+        </div>
+        <span class="v-tag">リフォーム</span>
+      </div>
+    </div>
+
+    <!-- 5 -->
+    <div class="voice-card">
+      <div class="v-quote">"</div>
+      <div class="v-stars">
+        <span class="v-star">★</span><span class="v-star">★</span><span class="v-star">★</span><span class="v-star">★</span><span class="v-star">★</span>
+      </div>
+      <p class="v-body">0歳の赤ちゃんがいるので、有害物質不使用という点に最も安心しました。ハイハイしてもなめても安全と聞いて即決でした。施工翌日から普通に生活できるのも助かりました。今では汚れてもサッと拭き取れるので、離乳食をこぼしてもまったく気になりません。育児の負担がぐっと減りました。</p>
+      <div class="v-divider"></div>
+      <div class="v-meta">
+        <div>
+          <div class="v-name">沖縄市 Y 様</div>
+          <div class="v-detail">新築マンション・全室施工<br>施工年：2024年</div>
+        </div>
+        <span class="v-tag">ペット・お子様</span>
+      </div>
+    </div>
+
+    <!-- 6 -->
+    <div class="voice-card">
+      <div class="v-quote">"</div>
+      <div class="v-stars">
+        <span class="v-star">★</span><span class="v-star">★</span><span class="v-star">★</span><span class="v-star">★</span><span class="v-star">★</span>
+      </div>
+      <p class="v-body">県外在住ですが、沖縄に所有している投資用マンションのリフォームにあわせて依頼しました。遠方でも丁寧にメールと電話で対応してくださり、施工写真も送っていただいて安心でした。入居者からも「床がキレイで気持ちいい」と好評で、空室期間が短くなりました。</p>
+      <div class="v-divider"></div>
+      <div class="v-meta">
+        <div>
+          <div class="v-name">県外在住 N 様</div>
+          <div class="v-detail">投資用マンション・LDK施工<br>施工年：2022年</div>
+        </div>
+        <span class="v-tag">賃貸オーナー</span>
+      </div>
+    </div>
+
+    <!-- 7 -->
+    <div class="voice-card">
+      <div class="v-quote">"</div>
+      <div class="v-stars">
+        <span class="v-star">★</span><span class="v-star">★</span><span class="v-star">★</span><span class="v-star">★</span><span class="v-star">★</span>
+      </div>
+      <p class="v-body">新築のうちに施工しておいて本当によかったと思っています。引越し荷物を運び入れる前に施工したので、傷ひとつなく完璧な状態から生活をスタートできました。3年経った今でも光沢が続いており、友人が遊びに来るたびに「床がキレイ」と褒めてもらえます。10年保証があるので長く安心して使えます。</p>
+      <div class="v-divider"></div>
+      <div class="v-meta">
+        <div>
+          <div class="v-name">豊見城市 A 様</div>
+          <div class="v-detail">新築一戸建て・全室施工<br>施工年：2021年</div>
+        </div>
+        <span class="v-tag">新築一戸建て</span>
+      </div>
+    </div>
+
+    <!-- 8 -->
+    <div class="voice-card">
+      <div class="v-quote">"</div>
+      <div class="v-stars">
+        <span class="v-star">★</span><span class="v-star">★</span><span class="v-star">★</span><span class="v-star">★</span><span class="v-star">★</span>
+      </div>
+      <p class="v-body">飲食店に隣接する店舗兼住宅で、フローリングの汚れに悩んでいました。油汚れが染み込まなくなり、営業後の清掃時間が半分以下に短縮されました。玄関タイルにも施工してもらい、入口の印象が格段によくなったとお客様にも言っていただいています。商業利用にも対応してくださる点が助かりました。</p>
+      <div class="v-divider"></div>
+      <div class="v-meta">
+        <div>
+          <div class="v-name">名護市 H 様</div>
+          <div class="v-detail">店舗兼住宅・フローリング＋玄関タイル<br>施工年：2023年</div>
+        </div>
+        <span class="v-tag">リフォーム</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta" class="cta-sec">
+  <div class="cta-content">
+    <div class="sec-label-wh">Experience Room</div>
+    <h2>体感ルームで<br>実際に確かめてください</h2>
+    <p>施工後の仕上がりをご自身の目で見て、足で歩いて確かめられる体感ルームをご用意しています。光沢・滑り止め・汚れのはじき方を実感してから、安心してご依頼いただけます。</p>
+  </div>
+  <div class="cta-actions">
+    <div class="cta-tel-box">
+      <div class="tl">FREE CALL</div>
+      <div class="tn">0120-00-6848</div>
+      <div class="tt">受付 8:30〜17:30（土日祝除く）</div>
+    </div>
+    <a href="#" class="btn-white">
+      体感ルームを予約する
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+    <a href="#" class="btn-outline-wh">メールでお問い合わせ</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="f-brand">
+    <span class="fj">丸忠</span>
+    <span class="fe">Floor Coating Specialist</span>
+    <address>〒901-2131<br>沖縄県浦添市牧港５丁目１９－８<br>Tel : 098-877-6848</address>
+  </div>
+  <div class="f-nav">
+    <h4>Knowledge</h4>
+    <ul>
+      <li><a href="coating.html#compare">コーティングとワックスの違い</a></li>
+      <li><a href="coating.html#merit">メリット・デメリット</a></li>
+      <li><a href="coating.html#types">塗料の種類と違い</a></li>
+    </ul>
+  </div>
+  <div class="f-nav">
+    <h4>Company</h4>
+    <ul>
+      <li><a href="#">施工の流れ</a></li>
+      <li><a href="voices.html">お客様の声</a></li>
+      <li><a href="#">よくある質問</a></li>
+      <li><a href="#">会社概要</a></li>
+      <li><a href="#cta">お問い合わせ</a></li>
+    </ul>
+  </div>
+</footer>
+<div class="f-bottom">
+  <p>© 2024 丸忠 Floor Coating Specialist. All Rights Reserved.</p>
+  <p style="font-family:'Cormorant Garamond',serif;font-size:12px;color:rgba(255,255,255,.2);letter-spacing:.2em">MIRRORCOAT · OKINAWA</p>
+</div>
+
+<script>
+  const menuBtn = document.querySelector('.menu-btn');
+  const navMenu = document.querySelector('nav');
+  menuBtn.addEventListener('click', () => {
+    menuBtn.classList.toggle('open');
+    navMenu.classList.toggle('open');
+    document.body.style.overflow = navMenu.classList.contains('open') ? 'hidden' : '';
+  });
+  navMenu.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      menuBtn.classList.remove('open');
+      navMenu.classList.remove('open');
+      document.body.style.overflow = '';
+    });
+  });
+</script>
+<script>
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('on'));
+      btn.classList.add('on');
+    });
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>よくある質問｜丸忠 沖縄のフロアコーティング専門店</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Noto+Serif+JP:wght@300;400;600&family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --teal:    #2a9d8f;
+    --teal-lt: #52b8ac;
+    --teal-bg: #e8f7f5;
+    --gold:    #c9a84c;
+    --gold-lt: #e8c97a;
+    --white:   #ffffff;
+    --off:     #f7faf9;
+    --light:   #eef6f5;
+    --txt:     #1e3a36;
+    --mid:     #4d7570;
+    --muted:   #8aafaa;
+    --border:  rgba(42,157,143,0.15);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { font-family:'Noto Sans JP',sans-serif; background:var(--white); color:var(--txt); overflow-x:hidden; }
+
+  /* HEADER */
+  header {
+    position:fixed; top:0; left:0; right:0; z-index:200;
+    display:flex; justify-content:space-between; align-items:center;
+    padding:18px 52px;
+    background:rgba(255,255,255,0.94); backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--border);
+    box-shadow:0 2px 24px rgba(42,157,143,0.06);
+  }
+  .logo { display:flex; align-items:center; gap:14px; text-decoration:none; }
+  .logo-icon { width:44px; height:44px; background:var(--teal); display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .logo-en { font-family:'Cormorant Garamond',serif; font-size:10px; letter-spacing:.45em; color:var(--teal); text-transform:uppercase; display:block; }
+  .logo-ja { font-family:'Noto Serif JP',serif; font-size:20px; font-weight:600; letter-spacing:.12em; color:var(--txt); display:block; line-height:1.1; }
+  nav { display:flex; gap:32px; align-items:center; }
+  nav a { font-size:13px; font-weight:500; letter-spacing:.08em; color:var(--mid); text-decoration:none; position:relative; transition:color .25s; }
+  nav a::after { content:''; position:absolute; bottom:-4px; left:0; right:0; height:2px; background:var(--teal); transform:scaleX(0); transition:transform .25s; }
+  nav a:hover { color:var(--teal); }
+  nav a:hover::after { transform:scaleX(1); }
+  nav a.active { color:var(--teal); }
+  nav a.active::after { transform:scaleX(1); }
+  .nav-cta { background:var(--teal); color:var(--white)!important; padding:10px 26px; border-radius:2px; letter-spacing:.12em!important; transition:background .25s!important; }
+  .nav-cta::after { display:none!important; }
+  .nav-cta:hover { background:var(--teal-lt)!important; }
+
+  /* PAGE HERO */
+  .page-hero {
+    padding-top:80px; min-height:380px;
+    background:linear-gradient(135deg, var(--txt) 0%, #2e5a52 100%);
+    display:flex; align-items:flex-end; position:relative; overflow:hidden;
+  }
+  .page-hero::before {
+    content:'FAQ';
+    position:absolute; right:60px; top:50%; transform:translateY(-50%);
+    font-family:'Cormorant Garamond',serif; font-size:240px; font-weight:300;
+    color:rgba(255,255,255,0.04); letter-spacing:.1em; pointer-events:none; line-height:1;
+  }
+  .page-hero-inner { position:relative; z-index:2; padding:72px 52px 64px; animation:heroIn 1s ease both; }
+  @keyframes heroIn { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+  .breadcrumb { display:flex; align-items:center; gap:10px; margin-bottom:28px; font-size:12px; color:rgba(255,255,255,.4); letter-spacing:.08em; }
+  .breadcrumb a { color:rgba(255,255,255,.65); text-decoration:none; transition:color .2s; }
+  .breadcrumb a:hover { color:var(--white); }
+  .page-hero-label { font-family:'Cormorant Garamond',serif; font-size:11px; letter-spacing:.5em; color:var(--teal-lt); text-transform:uppercase; display:flex; align-items:center; gap:12px; margin-bottom:16px; }
+  .page-hero-label::before { content:''; width:28px; height:1.5px; background:var(--teal-lt); display:block; }
+  .page-hero-title { font-family:'Noto Serif JP',serif; font-size:clamp(28px,4vw,48px); font-weight:300; letter-spacing:.1em; line-height:1.4; color:var(--white); margin-bottom:18px; }
+  .page-hero-title strong { font-weight:600; color:var(--teal-lt); }
+  .page-hero-lead { font-size:14px; color:rgba(255,255,255,.65); line-height:2.3; letter-spacing:.07em; max-width:520px; }
+
+  /* CATEGORY ANCHOR NAV */
+  .cat-nav { background:var(--white); border-bottom:1px solid var(--border); position:sticky; top:80px; z-index:100; }
+  .cat-nav-inner { display:flex; padding:0 52px; overflow-x:auto; }
+  .cat-nav-inner a {
+    display:flex; align-items:center; gap:9px;
+    font-size:12px; font-weight:500; letter-spacing:.1em; color:var(--mid);
+    text-decoration:none; padding:18px 26px;
+    border-bottom:2px solid transparent; white-space:nowrap;
+    transition:color .25s, border-color .25s;
+  }
+  .cat-nav-inner a .cat-dot { width:8px; height:8px; border-radius:50%; flex-shrink:0; }
+  .cat-nav-inner a:hover { color:var(--teal); border-bottom-color:var(--teal); }
+  .cat-nav-inner a:hover .cat-dot { opacity:1; }
+
+  /* MAIN LAYOUT */
+  .faq-main { padding:72px 52px 90px; background:var(--off); }
+  .faq-layout { display:grid; grid-template-columns:220px 1fr; gap:52px; align-items:start; }
+
+  /* SIDEBAR */
+  .faq-sidebar { position:sticky; top:140px; }
+  .sidebar-title { font-family:'Cormorant Garamond',serif; font-size:10px; letter-spacing:.45em; color:var(--muted); text-transform:uppercase; margin-bottom:16px; padding-bottom:12px; border-bottom:1px solid var(--border); }
+  .sidebar-links { list-style:none; display:flex; flex-direction:column; gap:2px; }
+  .sidebar-links a {
+    display:flex; align-items:center; gap:10px;
+    font-size:12px; color:var(--mid); text-decoration:none; letter-spacing:.07em;
+    padding:10px 14px; border-radius:2px;
+    transition:background .2s, color .2s;
+  }
+  .sidebar-links a .s-dot { width:6px; height:6px; border-radius:50%; background:var(--teal); opacity:.4; flex-shrink:0; transition:opacity .2s; }
+  .sidebar-links a:hover { background:var(--teal-bg); color:var(--teal); }
+  .sidebar-links a:hover .s-dot { opacity:1; }
+  .sidebar-links a.current { background:var(--teal-bg); color:var(--teal); font-weight:500; }
+  .sidebar-links a.current .s-dot { opacity:1; }
+  .sidebar-count { font-family:'Cormorant Garamond',serif; font-size:11px; color:var(--muted); margin-left:auto; }
+
+  /* FAQ SECTIONS */
+  .faq-sections { display:flex; flex-direction:column; gap:56px; }
+
+  .faq-category { scroll-margin-top:140px; }
+  .cat-header { display:flex; align-items:center; gap:16px; margin-bottom:24px; padding-bottom:18px; border-bottom:2px solid var(--border); }
+  .cat-icon { width:44px; height:44px; border-radius:50%; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .cat-icon-1 { background:var(--teal-bg); }
+  .cat-icon-2 { background:rgba(201,168,76,0.12); }
+  .cat-icon-3 { background:rgba(82,184,172,0.15); }
+  .cat-icon-4 { background:rgba(155,127,212,0.12); }
+  .cat-label { font-family:'Cormorant Garamond',serif; font-size:10px; letter-spacing:.4em; color:var(--muted); text-transform:uppercase; display:block; margin-bottom:3px; }
+  .cat-title { font-family:'Noto Serif JP',serif; font-size:17px; font-weight:400; color:var(--txt); letter-spacing:.1em; }
+  .cat-badge { margin-left:auto; font-family:'Cormorant Garamond',serif; font-size:11px; letter-spacing:.2em; color:var(--teal); background:var(--teal-bg); border:1px solid var(--border); border-radius:2px; padding:4px 12px; }
+
+  /* ACCORDION */
+  .accordion { display:flex; flex-direction:column; gap:10px; }
+  .acc-item { background:var(--white); border:1px solid var(--border); border-radius:4px; overflow:hidden; transition:box-shadow .3s; }
+  .acc-item:hover { box-shadow:0 4px 20px rgba(42,157,143,0.08); }
+  .acc-item.open { box-shadow:0 6px 28px rgba(42,157,143,0.1); border-color:rgba(42,157,143,0.3); }
+
+  .acc-trigger {
+    width:100%; display:flex; align-items:center; gap:18px;
+    padding:22px 26px; background:none; border:none; cursor:pointer; text-align:left;
+    transition:background .2s;
+  }
+  .acc-trigger:hover { background:var(--teal-bg); }
+  .acc-item.open .acc-trigger { background:var(--teal-bg); }
+
+  .acc-q-badge { font-family:'Cormorant Garamond',serif; font-size:18px; font-weight:600; color:var(--teal); flex-shrink:0; width:24px; line-height:1; }
+  .acc-question { font-size:14px; font-weight:500; color:var(--txt); letter-spacing:.07em; line-height:1.6; flex:1; text-align:left; }
+  .acc-icon {
+    width:28px; height:28px; border-radius:50%; border:1.5px solid var(--border);
+    display:flex; align-items:center; justify-content:center; flex-shrink:0;
+    transition:background .25s, border-color .25s, transform .35s;
+  }
+  .acc-item.open .acc-icon { background:var(--teal); border-color:var(--teal); transform:rotate(45deg); }
+  .acc-icon svg { transition:stroke .25s; }
+  .acc-item.open .acc-icon svg { stroke:white; }
+
+  .acc-body {
+    max-height:0; overflow:hidden;
+    transition:max-height .4s cubic-bezier(0.4,0,0.2,1), padding .3s;
+  }
+  .acc-item.open .acc-body { max-height:600px; }
+  .acc-inner { padding:0 26px 26px 68px; display:flex; flex-direction:column; gap:14px; }
+  .acc-a-badge { font-family:'Cormorant Garamond',serif; font-size:16px; font-weight:600; color:var(--mid); flex-shrink:0; }
+  .acc-answer { font-size:13px; color:var(--mid); line-height:2.4; letter-spacing:.06em; }
+  .acc-tip {
+    display:flex; gap:12px; align-items:flex-start;
+    background:var(--teal-bg); border-left:3px solid var(--teal);
+    border-radius:0 2px 2px 0; padding:14px 18px; margin-top:4px;
+  }
+  .acc-tip-icon { flex-shrink:0; margin-top:1px; }
+  .acc-tip p { font-size:12px; color:var(--teal); line-height:2; letter-spacing:.06em; font-weight:500; }
+
+  /* CTA */
+  .cta-sec { background:var(--teal); padding:80px 52px; display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center; }
+  .cta-content .sec-label-wh { font-family:'Cormorant Garamond',serif; font-size:11px; letter-spacing:.5em; color:rgba(255,255,255,.65); text-transform:uppercase; display:flex; align-items:center; gap:12px; margin-bottom:16px; }
+  .cta-content .sec-label-wh::before { content:''; width:28px; height:1.5px; background:rgba(255,255,255,.5); display:block; }
+  .cta-content h2 { font-family:'Noto Serif JP',serif; font-size:clamp(22px,2.8vw,36px); font-weight:300; letter-spacing:.1em; line-height:1.5; color:var(--white); margin-bottom:16px; }
+  .cta-content p { font-size:14px; color:rgba(255,255,255,.7); line-height:2.2; letter-spacing:.07em; }
+  .cta-actions { display:flex; flex-direction:column; gap:16px; }
+  .cta-tel-box { background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.25); border-radius:4px; padding:28px 32px; }
+  .cta-tel-box .tl { font-size:11px; letter-spacing:.35em; color:rgba(255,255,255,.65); margin-bottom:8px; }
+  .cta-tel-box .tn { font-family:'Cormorant Garamond',serif; font-size:42px; font-weight:300; color:var(--white); line-height:1; letter-spacing:.04em; }
+  .cta-tel-box .tt { font-size:11px; color:rgba(255,255,255,.5); margin-top:8px; letter-spacing:.1em; }
+  .btn-white { display:flex; align-items:center; justify-content:center; gap:10px; background:var(--white); color:var(--teal); padding:18px; border-radius:2px; font-family:'Noto Serif JP',serif; font-size:14px; letter-spacing:.2em; font-weight:600; text-decoration:none; transition:background .3s, transform .3s; }
+  .btn-white:hover { background:var(--teal-bg); transform:translateY(-2px); }
+  .btn-outline-wh { display:flex; align-items:center; justify-content:center; gap:8px; background:transparent; color:var(--white); border:2px solid rgba(255,255,255,.5); padding:16px; border-radius:2px; font-family:'Noto Serif JP',serif; font-size:14px; letter-spacing:.2em; font-weight:600; text-decoration:none; transition:background .3s, border-color .3s; }
+  .btn-outline-wh:hover { background:rgba(255,255,255,.1); border-color:rgba(255,255,255,.8); }
+
+  /* FOOTER */
+  footer { background:var(--txt); padding:64px 52px 0; display:grid; grid-template-columns:2fr 1fr 1fr; gap:60px; }
+  .f-brand .fj { font-family:'Noto Serif JP',serif; font-size:20px; font-weight:600; letter-spacing:.12em; color:var(--white); display:block; margin-bottom:4px; }
+  .f-brand .fe { font-family:'Cormorant Garamond',serif; font-size:10px; letter-spacing:.45em; color:var(--teal-lt); display:block; margin-bottom:20px; text-transform:uppercase; }
+  .f-brand address { font-style:normal; font-size:12px; line-height:2.4; color:rgba(255,255,255,.45); letter-spacing:.07em; }
+  .f-nav h4 { font-family:'Cormorant Garamond',serif; font-size:11px; letter-spacing:.4em; color:var(--teal-lt); text-transform:uppercase; margin-bottom:18px; }
+  .f-nav ul { list-style:none; }
+  .f-nav ul li { margin-bottom:12px; }
+  .f-nav ul li a { font-size:12px; color:rgba(255,255,255,.45); text-decoration:none; letter-spacing:.07em; transition:color .25s; }
+  .f-nav ul li a:hover { color:var(--teal-lt); }
+  .f-bottom { background:var(--txt); border-top:1px solid rgba(255,255,255,.08); padding:20px 52px; display:flex; justify-content:space-between; align-items:center; margin-top:48px; }
+  .f-bottom p { font-size:11px; color:rgba(255,255,255,.25); letter-spacing:.12em; }
+
+  ::-webkit-scrollbar { width:4px; }
+  ::-webkit-scrollbar-track { background:var(--off); }
+  ::-webkit-scrollbar-thumb { background:var(--teal); border-radius:2px; }
+
+  /* ================================
+     HAMBURGER + RESPONSIVE
+  ================================ */
+  .menu-btn {
+    display:none; flex-direction:column; justify-content:center; gap:5px;
+    width:40px; height:40px; background:none; border:none; cursor:pointer;
+    padding:8px; border-radius:2px; position:relative; z-index:300; flex-shrink:0;
+  }
+  .menu-btn span {
+    display:block; width:22px; height:2px; background:var(--teal);
+    border-radius:1px; transition:transform .3s, opacity .3s;
+  }
+  .menu-btn.open span:nth-child(1) { transform:translateY(7px) rotate(45deg); }
+  .menu-btn.open span:nth-child(2) { opacity:0; transform:scaleX(0); }
+  .menu-btn.open span:nth-child(3) { transform:translateY(-7px) rotate(-45deg); }
+
+  @media (max-width:768px) {
+    /* HEADER */
+    header { padding:14px 20px; }
+    .menu-btn { display:flex; }
+    nav {
+      position:fixed; inset:0;
+      background:rgba(255,255,255,.97); backdrop-filter:blur(16px);
+      flex-direction:column; justify-content:center; align-items:center;
+      gap:32px; z-index:250;
+      transform:translateX(100%); transition:transform .38s cubic-bezier(0.4,0,0.2,1);
+      pointer-events:none;
+    }
+    nav.open { transform:translateX(0); pointer-events:auto; }
+    nav a { font-size:17px; letter-spacing:.15em; }
+    nav a::after { bottom:-6px; }
+    .nav-cta { padding:12px 36px !important; font-size:15px; }
+
+    /* SECTIONS */
+    .sec { padding:56px 20px; }
+    .sec-label { font-size:10px; }
+
+    /* FOOTER */
+    footer { grid-template-columns:1fr; gap:36px; padding:48px 20px 0; }
+    .f-bottom { padding:18px 20px; flex-direction:column; gap:8px; text-align:center; }
+
+    /* CTA */
+    .cta-sec { grid-template-columns:1fr; gap:36px; padding:60px 20px; }
+    .cta-tel-box .tn { font-size:32px; }
+
+    /* PAGE HERO */
+    .page-hero-inner { padding:60px 20px 56px; }
+    .page-hero-title { font-size:28px; }
+
+    /* CAT NAV */
+    .cat-nav-inner { padding:0 12px; }
+    .cat-nav-inner a { padding:16px 12px; font-size:11px; }
+
+    /* FAQ LAYOUT */
+    .faq-main { padding:40px 20px 60px; }
+    .faq-layout { grid-template-columns:1fr; gap:0; }
+    .faq-sidebar { display:none; }
+    .faq-sections { gap:40px; }
+
+    /* ACCORDION */
+    .acc-trigger { padding:18px 18px; gap:12px; }
+    .acc-question { font-size:13px; }
+    .acc-inner { padding:0 18px 20px 52px; }
+    .cat-header { gap:12px; }
+  }
+
+  @media (max-width:480px) {
+    .sec { padding:44px 16px; }
+    footer { padding:40px 16px 0; }
+    .f-bottom { padding:16px; }
+    .cta-sec { padding:48px 16px; }
+    .page-hero-title { font-size:24px; }
+    .acc-inner { padding:0 16px 20px 16px; }
+    .acc-q-badge { display:none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <a href="index.html" class="logo">
+    <div class="logo-icon">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="1" stroke="white" stroke-width="1.5"/><path d="M3 12h18M12 3v18" stroke="white" stroke-width="1.5" opacity=".5"/><circle cx="12" cy="12" r="3" fill="white"/></svg>
+    </div>
+    <div>
+      <span class="logo-en">Floor Coating Specialist</span>
+      <span class="logo-ja">丸忠</span>
+    </div>
+  </a>
+  <nav>
+    <a href="coating.html">コーティングとは</a>
+    <a href="mirrorcoat.html">ミラーコート</a>
+    <a href="glassfilm.html">ガラスフィルム</a>
+    <a href="antibacterial.html">防カビ・抗菌</a>
+    <a href="voices.html">お客様の声</a>
+    <a href="faq.html" class="active">よくある質問</a>
+    <a href="#cta" class="nav-cta">お問い合わせ</a>
+  </nav>
+  <button class="menu-btn" aria-label="メニューを開く">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="page-hero-inner">
+    <div class="breadcrumb">
+      <a href="index.html">ホーム</a>
+      <span>›</span>
+      <span>よくある質問</span>
+    </div>
+    <div class="page-hero-label">Frequently Asked Questions</div>
+    <h1 class="page-hero-title">よくある<br><strong>ご質問</strong></h1>
+    <p class="page-hero-lead">お客様からよくいただくご質問をカテゴリ別にまとめました。解決しない場合はお気軽にお電話またはメールにてお問い合わせください。</p>
+  </div>
+</section>
+
+<!-- CATEGORY NAV -->
+<nav class="cat-nav">
+  <div class="cat-nav-inner">
+    <a href="#cat-construction">
+      <span class="cat-dot" style="background:#2a9d8f"></span>施工について
+    </a>
+    <a href="#cat-price">
+      <span class="cat-dot" style="background:#c9a84c"></span>料金について
+    </a>
+    <a href="#cat-aftercare">
+      <span class="cat-dot" style="background:#52b8ac"></span>アフターケアについて
+    </a>
+    <a href="#cat-product">
+      <span class="cat-dot" style="background:#9b7fd4"></span>製品について
+    </a>
+  </div>
+</nav>
+
+<!-- FAQ MAIN -->
+<div class="faq-main">
+  <div class="faq-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="faq-sidebar">
+      <div class="sidebar-title">Categories</div>
+      <ul class="sidebar-links">
+        <li>
+          <a href="#cat-construction" class="current">
+            <span class="s-dot"></span>施工について
+            <span class="sidebar-count">6</span>
+          </a>
+        </li>
+        <li>
+          <a href="#cat-price">
+            <span class="s-dot"></span>料金について
+            <span class="sidebar-count">3</span>
+          </a>
+        </li>
+        <li>
+          <a href="#cat-aftercare">
+            <span class="s-dot"></span>アフターケアについて
+            <span class="sidebar-count">4</span>
+          </a>
+        </li>
+        <li>
+          <a href="#cat-product">
+            <span class="s-dot"></span>製品について
+            <span class="sidebar-count">4</span>
+          </a>
+        </li>
+      </ul>
+    </aside>
+
+    <!-- FAQ SECTIONS -->
+    <div class="faq-sections">
+
+      <!-- ── 施工について ── -->
+      <section id="cat-construction" class="faq-category">
+        <div class="cat-header">
+          <div class="cat-icon cat-icon-1">
+            <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="#2a9d8f" stroke-width="1.4" stroke-linecap="round"><rect x="3" y="3" width="16" height="16" rx="1"/><path d="M3 9h16M9 21V9" opacity=".4"/></svg>
+          </div>
+          <div>
+            <span class="cat-label">Section 01</span>
+            <div class="cat-title">施工について</div>
+          </div>
+          <span class="cat-badge">6 Q&amp;A</span>
+        </div>
+        <div class="accordion">
+
+          <div class="acc-item open">
+            <button class="acc-trigger" aria-expanded="true">
+              <span class="acc-q-badge">Q</span>
+              <span class="acc-question">施工時間はどのくらいかかりますか？</span>
+              <span class="acc-icon">
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="#2a9d8f" stroke-width="1.8" stroke-linecap="round"><path d="M3 6h6M6 3v6"/></svg>
+              </span>
+            </button>
+            <div class="acc-body">
+              <div class="acc-inner">
+                <p class="acc-answer">お部屋の広さや施工箇所により異なりますが、<strong style="color:var(--txt)">一般的な2LDK〜3LDKで半日〜1日程度</strong>が目安です。LDKのみであれば3〜4時間ほどで完了する場合がほとんどです。</p>
+                <p class="acc-answer">施工前の養生・清掃から、コーティング塗布・乾燥確認まで含めた時間です。お見積り時に間取り図をもとに具体的な所要時間をご案内いたします。</p>
+                <div class="acc-tip">
+                  <span class="acc-tip-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#2a9d8f" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="8" r="6"/><path d="M8 5v4M8 11v.5"/></svg></span>
+                  <p>新築の場合、引越し前に施工されることをおすすめします。家具がない状態での施工が最も効率的です。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="acc-item">
+            <button class="acc-trigger" aria-expanded="false">
+              <span class="acc-q-badge">Q</span>
+              <span class="acc-question">家具がある状態でも施工できますか？</span>
+              <span class="acc-icon">
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="#2a9d8f" stroke-width="1.8" stroke-linecap="round"><path d="M3 6h6M6 3v6"/></svg>
+              </span>
+            </button>
+            <div class="acc-body">
+              <div class="acc-inner">
+                <p class="acc-answer">施工は可能です。ただし、<strong style="color:var(--txt)">家具の下は施工できないため、可能な範囲で移動をお願いしています。</strong>大型家具の移動が難しい場合でも、施工できる箇所を最大限カバーするよう対応いたします。</p>
+                <p class="acc-answer">最も仕上がりが美しく、施工効率も高いのは家具がない状態（引越し前・リノベーション後）です。お引越しの予定がある方は、ぜひ事前にご相談ください。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="acc-item">
+            <button class="acc-trigger" aria-expanded="false">
+              <span class="acc-q-badge">Q</span>
+              <span class="acc-question">施工後すぐに歩けますか？入室はいつから可能ですか？</span>
+              <span class="acc-icon">
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="#2a9d8f" stroke-width="1.8" stroke-linecap="round"><path d="M3 6h6M6 3v6"/></svg>
+              </span>
+            </button>
+            <div class="acc-body">
+              <div class="acc-inner">
+                <p class="acc-answer">施工完了後、<strong style="color:var(--txt)">乾燥・硬化が完了するまでの約2〜3時間は入室をお控えください。</strong>その後は通常通り歩いていただけます。</p>
+                <p class="acc-answer">コーティングが完全に硬化するまでには24〜48時間かかります。その間は水濡れや重い家具の設置を避けていただくと、より美しく仕上がります。</p>
+                <div class="acc-tip">
+                  <span class="acc-tip-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#2a9d8f" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="8" r="6"/><path d="M8 5v4M8 11v.5"/></svg></span>
+                  <p>硬化時間中は換気をしっかり行うと、より均一に仕上がります。スタッフが施工後にご説明いたします。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="acc-item">
+            <button class="acc-trigger" aria-expanded="false">
+              <span class="acc-q-badge">Q</span>
+              <span class="acc-question">賃貸マンションでも施工できますか？</span>
+              <span class="acc-icon">
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="#2a9d8f" stroke-width="1.8" stroke-linecap="round"><path d="M3 6h6M6 3v6"/></svg>
+              </span>
+            </button>
+            <div class="acc-body">
+              <div class="acc-inner">
+                <p class="acc-answer">賃貸にお住まいの方も施工いただけますが、<strong style="color:var(--txt)">事前にオーナー・管理会社への確認・許可取得が必要です。</strong>コーティングは剥がすことが難しいため、退去時のトラブルにならないよう必ずご確認ください。</p>
+                <p class="acc-answer">賃貸オーナー様がテナント向けに施工される場合は多数実績がございます。複数物件への一括施工やリフォームと合わせた施工にも対応しておりますので、お気軽にご相談ください。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="acc-item">
+            <button class="acc-trigger" aria-expanded="false">
+              <span class="acc-q-badge">Q</span>
+              <span class="acc-question">沖縄本島全域に対応していますか？離島は？</span>
+              <span class="acc-icon">
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="#2a9d8f" stroke-width="1.8" stroke-linecap="round"><path d="M3 6h6M6 3v6"/></svg>
+              </span>
+            </button>
+            <div class="acc-body">
+              <div class="acc-inner">
+                <p class="acc-answer"><strong style="color:var(--txt)">沖縄本島全域（北部・中部・南部）に対応しています。</strong>名護市・うるま市・糸満市・豊見城市など、本島全域へお伺いいたします。</p>
+                <p class="acc-answer">離島については別途ご相談ください。交通費・宿泊費などの実費が追加になる場合がありますが、できる限りご対応いたします。県外在住で沖縄に不動産をお持ちのオーナー様のご依頼も承っております。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="acc-item">
+            <button class="acc-trigger" aria-expanded="false">
+              <span class="acc-q-badge">Q</span>
+              <span class="acc-question">どんな床材に施工できますか？施工できない床はありますか？</span>
+              <span class="acc-icon">
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="#2a9d8f" stroke-width="1.8" stroke-linecap="round"><path d="M3 6h6M6 3v6"/></svg>
+              </span>
+            </button>
+            <div class="acc-body">
+              <div class="acc-inner">
+                <p class="acc-answer">複合フローリング・無垢材・クッションフロア・タイル・大理石調など、<strong style="color:var(--txt)">幅広い床材に対応しています。</strong>水まわり・玄関・壁紙への施工も可能です。</p>
+                <p class="acc-answer">コルクフローリングや特殊加工が施されている素材など、一部施工が難しい床材もございます。お見積り時に床材の種類を確認のうえご案内いたしますので、まずはお気軽にご相談ください。</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ── 料金について ── -->
+      <section id="cat-price" class="faq-category">
+        <div class="cat-header">
+          <div class="cat-icon cat-icon-2">
+            <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="#c9a84c" stroke-width="1.4" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="M11 7v8M8.5 9.5h4a1.5 1.5 0 010 3h-3a1.5 1.5 0 000 3H14" opacity=".7"/></svg>
+          </div>
+          <div>
+            <span class="cat-label">Section 02</span>
+            <div class="cat-title">料金について</div>
+          </div>
+          <span class="cat-badge">3 Q&amp;A</span>
+        </div>
+        <div class="accordion">
+
+          <div class="acc-item">
+            <button class="acc-trigger" aria-expanded="false">
+              <span class="acc-q-badge">Q</span>
+              <span class="acc-question">見積もりは無料ですか？</span>
+              <span class="acc-icon">
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="#2a9d8f" stroke-width="1.8" stroke-linecap="round"><path d="M3 6h6M6 3v6"/></svg>
+              </span>
+            </button>
+            <div class="acc-body">
+              <div class="acc-inner">
+                <p class="acc-answer"><strong style="color:var(--txt)">お見積りは完全無料です。</strong>お電話またはメールフォームからお気軽にご依頼ください。間取り図や施工希望箇所をお知らせいただければ、概算のお見積りをご案内することも可能です。</p>
+                <p class="acc-answer">詳細な金額は現地確認が必要な場合もありますが、その際のご訪問費用も一切いただきません。ご契約後に費用が発生いたします。</p>
+                <div class="acc-tip">
+                  <span class="acc-tip-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#2a9d8f" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="8" r="6"/><path d="M8 5v4M8 11v.5"/></svg></span>
+                  <p>体感ルームのご見学と合わせてご来店いただくと、実際の仕上がりを確認しながらお見積りの相談ができます。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="acc-item">
+            <button class="acc-trigger" aria-expanded="false">
+              <span class="acc-q-badge">Q</span>
+              <span class="acc-question">料金はどのように決まりますか？</span>
+              <span class="acc-icon">
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="#2a9d8f" stroke-width="1.8" stroke-linecap="round"><path d="M3 6h6M6 3v6"/></svg>
+              </span>
+            </button>
+            <div class="acc-body">
+              <div class="acc-inner">
+                <p class="acc-answer">主に<strong style="color:var(--txt)">施工面積・コーティングの種類・施工箇所</strong>によって料金が決まります。フローリングの平米数が基本となり、水まわりや玄関タイル・壁紙は別途お見積りとなります。</p>
+                <p class="acc-answer">選ぶコーティングの種類（UVコート・ガラスコート・シリコンコート・ウレタンコートなど）によっても金額が変わります。ご予算に合わせた最適なプランをご提案いたします。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="acc-item">
+            <button class="acc-trigger" aria-expanded="false">
+              <span class="acc-q-badge">Q</span>
+              <span class="acc-question">ワックスより高いのに、なぜコーティングがお得なのですか？</span>
+              <span class="acc-icon">
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="#2a9d8f" stroke-width="1.8" stroke-linecap="round"><path d="M3 6h6M6 3v6"/></svg>
+              </span>
+            </button>
+            <div class="acc-body">
+              <div class="acc-inner">
+                <p class="acc-answer">ワックスは初期費用は安いものの、<strong style="color:var(--txt)">年1〜2回の塗り直しが必要なため、10年間のトータルコストはコーティングを大幅に上回ります。</strong>業者への依頼費用・ご自身の手間・時間も含めると、長期的にはコーティングの方が経済的です。</p>
+                <p class="acc-answer">フロアコーティングは一度の施工で10年以上保護が続きます。10年間の維持コストを比較した場合、コーティングのほうが安くなるケースがほとんどです。詳しくはお見積り時に試算してお見せします。</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ── アフターケアについて ── -->
+      <section id="cat-aftercare" class="faq-category">
+        <div class="cat-header">
+          <div class="cat-icon cat-icon-3">
+            <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="#2a9d8f" stroke-width="1.4" stroke-linecap="round"><path d="M11 20s7-3.5 7-9V5l-7-3-7 3v6c0 5.5 7 9 7 9z"/></svg>
+          </div>
+          <div>
+            <span class="cat-label">Section 03</span>
+            <div class="cat-title">アフターケアについて</div>
+          </div>
+          <span class="cat-badge">4 Q&amp;A</span>
+        </div>
+        <div class="accordion">
+
+          <div class="acc-item">
+            <button class="acc-trigger" aria-expanded="false">
+              <span class="acc-q-badge">Q</span>
+              <span class="acc-question">保証期間中にコーティングが剥がれた場合はどうなりますか？</span>
+              <span class="acc-icon">
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="#2a9d8f" stroke-width="1.8" stroke-linecap="round"><path d="M3 6h6M6 3v6"/></svg>
+              </span>
+            </button>
+            <div class="acc-body">
+              <div class="acc-inner">
+                <p class="acc-answer">施工完了日より10年間の品質保証をお付けしています。<strong style="color:var(--txt)">通常の使用状態において剥離・変色が生じた場合は、無償で補修・再施工いたします。</strong></p>
+                <p class="acc-answer">ただし、故意の傷つけ・薬品使用・不適切なお手入れによる損傷は保証対象外となります。日常のお手入れ方法についてはスタッフが丁寧にご説明します。</p>
+                <div class="acc-tip">
+                  <span class="acc-tip-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#2a9d8f" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="8" r="6"/><path d="M8 5v4M8 11v.5"/></svg></span>
+                  <p>沖縄県内の企業だからこそ、何かあればすぐにお伺いできます。保証書は施工完了時にお渡しします。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="acc-item">
+            <button class="acc-trigger" aria-expanded="false">
+              <span class="acc-q-badge">Q</span>
+              <span class="acc-question">施工後の日常的なお手入れはどうすればいいですか？</span>
+              <span class="acc-icon">
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="#2a9d8f" stroke-width="1.8" stroke-linecap="round"><path d="M3 6h6M6 3v6"/></svg>
+              </span>
+            </button>
+            <div class="acc-body">
+              <div class="acc-inner">
+                <p class="acc-answer">通常の汚れは<strong style="color:var(--txt)">乾拭き・水拭きで十分です。</strong>コーティングが汚れをはじくため、強い洗剤やスチームクリーナーを使わなくても簡単にキレイになります。</p>
+                <p class="acc-answer">ワックスのような定期的な塗り直しは一切不要です。研磨剤入りのクレンザーやシンナーなど、コーティングを傷める薬品の使用はお避けください。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="acc-item">
+            <button class="acc-trigger" aria-expanded="false">
+              <span class="acc-q-badge">Q</span>
+              <span class="acc-question">施工後に床に傷がついてしまった場合、部分補修はできますか？</span>
+              <span class="acc-icon">
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="#2a9d8f" stroke-width="1.8" stroke-linecap="round"><path d="M3 6h6M6 3v6"/></svg>
+              </span>
+            </button>
+            <div class="acc-body">
+              <div class="acc-inner">
+                <p class="acc-answer">傷の程度によりますが、<strong style="color:var(--txt)">部分補修に対応しています。</strong>保証期間内で通常使用による損傷は無償、それ以外の場合は有償での補修となります。</p>
+                <p class="acc-answer">コーティングの硬度が高いため、通常生活での引っ掻き傷はほとんどつきません。ただし、鋭利な刃物や砂利を踏んだ靴での引きずりなどによる傷は補修をご検討ください。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="acc-item">
+            <button class="acc-trigger" aria-expanded="false">
+              <span class="acc-q-badge">Q</span>
+              <span class="acc-question">10年後、コーティングが劣化したら再施工できますか？</span>
+              <span class="acc-icon">
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="#2a9d8f" stroke-width="1.8" stroke-linecap="round"><path d="M3 6h6M6 3v6"/></svg>
+              </span>
+            </button>
+            <div class="acc-body">
+              <div class="acc-inner">
+                <p class="acc-answer">はい、<strong style="color:var(--txt)">再施工に対応しています。</strong>10年以上の耐久性を持つ高品質なコーティングですが、長年の使用後にツヤや性能の低下を感じたタイミングで、再施工をご依頼いただけます。</p>
+                <p class="acc-answer">再施工の場合、古いコーティングの状態を確認のうえ最適な方法をご提案します。既存のコーティングの上から重ね塗りできるケースもあります。</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ── 製品について ── -->
+      <section id="cat-product" class="faq-category">
+        <div class="cat-header">
+          <div class="cat-icon cat-icon-4">
+            <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="#9b7fd4" stroke-width="1.4" stroke-linecap="round"><path d="M11 2L2 6.5v9L11 20l9-4.5v-9z"/><path d="M11 20V11M2 6.5l9 4.5 9-4.5" opacity=".5"/></svg>
+          </div>
+          <div>
+            <span class="cat-label">Section 04</span>
+            <div class="cat-title">製品について</div>
+          </div>
+          <span class="cat-badge">4 Q&amp;A</span>
+        </div>
+        <div class="accordion">
+
+          <div class="acc-item">
+            <button class="acc-trigger" aria-expanded="false">
+              <span class="acc-q-badge">Q</span>
+              <span class="acc-question">ペットや子供がいても安全ですか？</span>
+              <span class="acc-icon">
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="#2a9d8f" stroke-width="1.8" stroke-linecap="round"><path d="M3 6h6M6 3v6"/></svg>
+              </span>
+            </button>
+            <div class="acc-body">
+              <div class="acc-inner">
+                <p class="acc-answer"><strong style="color:var(--txt)">はい、安全です。</strong>ミラーコートはホルムアルデヒドをはじめとする有害物質を一切含まない安全な素材を使用しています。乳幼児がハイハイしたり、ペットが舐めたりしても問題ありません。</p>
+                <p class="acc-answer">また、滑り止め効果により、フローリングで犬や猫が滑って転倒するリスクも軽減されます。高齢の犬や関節に問題のあるペットを飼われているご家庭にも大変ご好評をいただいています。</p>
+                <div class="acc-tip">
+                  <span class="acc-tip-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#2a9d8f" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="8" r="6"/><path d="M8 5v4M8 11v.5"/></svg></span>
+                  <p>硬化完了後（施工翌日以降）から通常通りお使いいただけます。ペットの入室も同様です。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="acc-item">
+            <button class="acc-trigger" aria-expanded="false">
+              <span class="acc-q-badge">Q</span>
+              <span class="acc-question">ワックスとコーティングはどう違うのですか？</span>
+              <span class="acc-icon">
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="#2a9d8f" stroke-width="1.8" stroke-linecap="round"><path d="M3 6h6M6 3v6"/></svg>
+              </span>
+            </button>
+            <div class="acc-body">
+              <div class="acc-inner">
+                <p class="acc-answer">最大の違いは<strong style="color:var(--txt)">耐久性</strong>です。ワックスは5〜6ヶ月で効果が薄れるのに対し、フロアコーティングは10年以上持続します。防水・防汚性能・滑り止め効果・有害物質の有無など、あらゆる面でコーティングが優れています。</p>
+                <p class="acc-answer">詳しくは「<a href="coating.html#compare" style="color:var(--teal);text-decoration:underline">コーティングとは</a>」ページの比較表をご覧ください。体感ルームでは実物の違いを直接体験することもできます。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="acc-item">
+            <button class="acc-trigger" aria-expanded="false">
+              <span class="acc-q-badge">Q</span>
+              <span class="acc-question">コーティングの種類はどれを選べばいいですか？</span>
+              <span class="acc-icon">
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="#2a9d8f" stroke-width="1.8" stroke-linecap="round"><path d="M3 6h6M6 3v6"/></svg>
+              </span>
+            </button>
+            <div class="acc-body">
+              <div class="acc-inner">
+                <p class="acc-answer">ご予算・床材の種類・重視するポイントによって最適なコーティングは異なります。<strong style="color:var(--txt)">最高の耐久性と光沢を求めるならUVコート、コストと性能のバランスを重視するならガラスコートやウレタンコート</strong>がおすすめです。</p>
+                <p class="acc-answer">お見積り時にご希望をお聞きし、床材やライフスタイルに合った最適なプランをご提案します。体感ルームでは各コーティングの違いも確認できますので、ぜひご来店ください。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="acc-item">
+            <button class="acc-trigger" aria-expanded="false">
+              <span class="acc-q-badge">Q</span>
+              <span class="acc-question">体感ルームとは何ですか？予約は必要ですか？</span>
+              <span class="acc-icon">
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="#2a9d8f" stroke-width="1.8" stroke-linecap="round"><path d="M3 6h6M6 3v6"/></svg>
+              </span>
+            </button>
+            <div class="acc-body">
+              <div class="acc-inner">
+                <p class="acc-answer">体感ルームは、<strong style="color:var(--txt)">ミラーコート施工後の床を実際に見て・歩いて・触れて体験できる専用スペース</strong>です。光沢・滑り止め・汚れのはじき方など、カタログや写真では伝わりにくい質感をご自身の感覚で確かめていただけます。</p>
+                <p class="acc-answer">ご見学は事前予約をおすすめしています。専任スタッフがご案内し、ご質問にもその場でお答えします。お見積りの相談も同時に承ることが可能です。</p>
+                <div class="acc-tip">
+                  <span class="acc-tip-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#2a9d8f" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="8" r="6"/><path d="M8 5v4M8 11v.5"/></svg></span>
+                  <p>体感ルームは沖縄県浦添市の本社にございます。お電話またはフォームからご予約ください。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </div><!-- /faq-sections -->
+  </div><!-- /faq-layout -->
+</div><!-- /faq-main -->
+
+<!-- CTA -->
+<section id="cta" class="cta-sec">
+  <div class="cta-content">
+    <div class="sec-label-wh">Contact</div>
+    <h2>解決しない場合は<br>お気軽にご相談ください</h2>
+    <p>上記に掲載のない質問や、詳しく聞いてみたいことがあればお気軽にお問い合わせください。体感ルームのご予約も承っています。</p>
+  </div>
+  <div class="cta-actions">
+    <div class="cta-tel-box">
+      <div class="tl">FREE CALL</div>
+      <div class="tn">0120-00-6848</div>
+      <div class="tt">受付 8:30〜17:30（土日祝除く）</div>
+    </div>
+    <a href="#" class="btn-white">
+      体感ルームを予約する
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+    <a href="#" class="btn-outline-wh">メールでお問い合わせ</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="f-brand">
+    <span class="fj">丸忠</span>
+    <span class="fe">Floor Coating Specialist</span>
+    <address>〒901-2131<br>沖縄県浦添市牧港５丁目１９－８<br>Tel : 098-877-6848</address>
+  </div>
+  <div class="f-nav">
+    <h4>Knowledge</h4>
+    <ul>
+      <li><a href="coating.html#compare">コーティングとワックスの違い</a></li>
+      <li><a href="coating.html#merit">メリット・デメリット</a></li>
+      <li><a href="coating.html#types">塗料の種類と違い</a></li>
+    </ul>
+  </div>
+  <div class="f-nav">
+    <h4>Company</h4>
+    <ul>
+      <li><a href="#">施工の流れ</a></li>
+      <li><a href="voices.html">お客様の声</a></li>
+      <li><a href="faq.html">よくある質問</a></li>
+      <li><a href="#">会社概要</a></li>
+      <li><a href="#cta">お問い合わせ</a></li>
+    </ul>
+  </div>
+</footer>
+<div class="f-bottom">
+  <p>© 2024 丸忠 Floor Coating Specialist. All Rights Reserved.</p>
+  <p style="font-family:'Cormorant Garamond',serif;font-size:12px;color:rgba(255,255,255,.2);letter-spacing:.2em">MIRRORCOAT · OKINAWA</p>
+</div>
+
+<script>
+  const menuBtn = document.querySelector('.menu-btn');
+  const navMenu = document.querySelector('nav');
+  menuBtn.addEventListener('click', () => {
+    menuBtn.classList.toggle('open');
+    navMenu.classList.toggle('open');
+    document.body.style.overflow = navMenu.classList.contains('open') ? 'hidden' : '';
+  });
+  navMenu.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      menuBtn.classList.remove('open');
+      navMenu.classList.remove('open');
+      document.body.style.overflow = '';
+    });
+  });
+</script>
+<script>
+  /* アコーディオン開閉 */
+  document.querySelectorAll('.acc-trigger').forEach(trigger => {
+    trigger.addEventListener('click', () => {
+      const item = trigger.closest('.acc-item');
+      const isOpen = item.classList.contains('open');
+
+      /* 同カテゴリ内の他アイテムを閉じる（任意：全部独立開閉にしたい場合は削除） */
+      item.closest('.accordion').querySelectorAll('.acc-item.open').forEach(other => {
+        if (other !== item) {
+          other.classList.remove('open');
+          other.querySelector('.acc-trigger').setAttribute('aria-expanded', 'false');
+        }
+      });
+
+      item.classList.toggle('open', !isOpen);
+      trigger.setAttribute('aria-expanded', String(!isOpen));
+    });
+  });
+
+  /* サイドバーのカレント更新（スクロール連動） */
+  const cats = document.querySelectorAll('.faq-category');
+  const sideLinks = document.querySelectorAll('.sidebar-links a');
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.id;
+        sideLinks.forEach(a => {
+          a.classList.toggle('current', a.getAttribute('href') === '#' + id);
+        });
+      }
+    });
+  }, { rootMargin: '-30% 0px -60% 0px' });
+
+  cats.forEach(c => observer.observe(c));
+</script>
+
+</body>
+</html>
